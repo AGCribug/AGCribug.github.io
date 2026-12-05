@@ -240,13 +240,13 @@ body[data-holiday]:has(.main-content .photo-gallery) {
 
 @keyframes holiday-light-glow {
     0%, 100% {
-        transform: translateX(-50%) rotate(calc(var(--tilt) - 18deg));
+        transform: translateX(-50%) rotate(calc(var(--tilt) - 10deg));
         filter: brightness(0.86);
         box-shadow: 0 0 4px color-mix(in srgb, currentColor 27%, transparent);
     }
 
     50% {
-        transform: translateX(-50%) rotate(calc(var(--tilt) + 18deg));
+        transform: translateX(-50%) rotate(calc(var(--tilt) + 10deg));
         filter: brightness(1.15);
         box-shadow: 0 0 11px color-mix(in srgb, currentColor 58%, transparent);
     }
@@ -260,6 +260,11 @@ body[data-holiday]:has(.main-content .photo-gallery) {
     50% {
         opacity: 0.95;
     }
+}
+
+@keyframes holiday-side-wire-sway {
+    0%, 100% { scale: .8 1; }
+    50% { scale: 1.2 1; }
 }
 
 @keyframes holiday-ornament-sway {
@@ -442,15 +447,19 @@ body[data-holiday]:has(.main-content .photo-gallery) {
         background:
             url("../images/holiday/side-lights-lead.svg") top center / 100% auto no-repeat border-box,
             var(--side-lights-image, url("../images/holiday/side-lights.svg")) top center / 100% auto repeat-y content-box;
+        animation: var(--holiday-light-animation, holiday-side-wire-sway) 5.4s ease-in-out infinite;
     }
 
     .holiday-side-lights::before {
         left: 0;
+        transform-origin: left top;
     }
 
     .holiday-side-lights::after {
         right: 0;
         transform: scaleX(-1);
+        transform-origin: right top;
+        animation-delay: -1.35s;
     }
 
     .holiday-scene .holiday-fireplace,

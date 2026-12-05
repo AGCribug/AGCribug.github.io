@@ -4,8 +4,6 @@
 
     @media (prefers-reduced-motion: no-preference) {
       .bulb-glass {
-        transform-box: fill-box;
-        transform-origin: center top;
         animation: var(--side-light-animation, side-light-twinkle) 3.6s var(--twinkle-delay, 0s) ease-in-out infinite;
       }
 
@@ -16,13 +14,11 @@
 
     @keyframes side-light-twinkle {
       0%, 100% {
-        transform: rotate(-16deg);
         opacity: .28;
         filter: drop-shadow(0 0 0 transparent);
       }
 
       45%, 55% {
-        transform: rotate(16deg);
         opacity: 1;
         filter: drop-shadow(0 0 2px currentColor);
       }
