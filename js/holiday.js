@@ -89,10 +89,17 @@ function createHolidayHeaderDecoration() {
 }
 
 function addChristmasDecorations() {
+    const header = document.getElementById("header");
     const headerDecoration = createHolidayHeaderDecoration();
     const sideLights = document.createElement("div");
     sideLights.className = "holiday-side-lights";
     sideLights.setAttribute("aria-hidden", "true");
+    function alignSideLights() {
+        sideLights.style.top = header.getBoundingClientRect().height + "px";
+    }
+    alignSideLights();
+    const headerResize = new ResizeObserver(alignSideLights);
+    headerResize.observe(header, { box: "border-box" });
 
     const scene = document.createElement("div");
     scene.className = "holiday-scene";
@@ -103,16 +110,10 @@ function addChristmasDecorations() {
         '<img class="holiday-mobile-scene" src="images/holiday/christmas-mobile-scene.webp" width="800" height="400" alt="" loading="lazy">'
     ].join("");
 
-    document.getElementById("header").after(headerDecoration);
-    document.getElementById("main-content").prepend(sideLights);
+    header.after(headerDecoration);
     document.getElementById("footer").before(scene);
-    return { headerDecoration, sideLights, scene };
-}
-
-export function attachHolidaySideLights(mainContent) {
-    if (decorations) {
-        mainContent.prepend(decorations.sideLights);
-    }
+    document.body.appendChild(sideLights);
+    return { headerDecoration, headerResize, sideLights, scene };
 }
 
 export function startSiteHoliday() {
@@ -131,6 +132,7 @@ export function startSiteHoliday() {
                 decorations ??= addChristmasDecorations();
             } else {
                 delete document.body.dataset.holiday;
+                decorations.headerResize.disconnect();
                 decorations.headerDecoration.remove();
                 decorations.sideLights.remove();
                 decorations.scene.remove();

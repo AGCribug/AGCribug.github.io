@@ -1,4 +1,4 @@
-import { attachHolidaySideLights, initHolidayGreeting, startSiteHoliday } from "./holiday.js";
+import { initHolidayGreeting, startSiteHoliday } from "./holiday.js";
 
 // 1_页面切换与资源加载
 document.addEventListener("DOMContentLoaded", function () {
@@ -967,7 +967,6 @@ document.addEventListener("DOMContentLoaded", function () {
 
             mainContent.innerHTML =
                 html;
-            attachHolidaySideLights(mainContent);
 
             if (assetId === "1_home") {
                 initHolidayGreeting(mainContent.querySelector(".welcome-text"), lang);

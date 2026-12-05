@@ -1,10 +1,37 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 44 264">
+<svg xmlns="http://www.w3.org/2000/svg" id="steady" viewBox="0 0 44 264">
+  <style>
+    svg:target { --side-light-animation: none; }
+
+    @media (prefers-reduced-motion: no-preference) {
+      .bulb-glass {
+        animation: var(--side-light-animation, side-light-twinkle) 3.6s var(--twinkle-delay, 0s) ease-in-out infinite;
+      }
+
+      use:nth-of-type(4n + 2) { --twinkle-delay: -.9s; }
+      use:nth-of-type(4n + 3) { --twinkle-delay: -1.8s; }
+      use:nth-of-type(4n + 4) { --twinkle-delay: -2.7s; }
+    }
+
+    @keyframes side-light-twinkle {
+      0%, 100% {
+        opacity: .28;
+        filter: drop-shadow(0 0 0 transparent);
+      }
+
+      45%, 55% {
+        opacity: 1;
+        filter: drop-shadow(0 0 2px currentColor);
+      }
+    }
+  </style>
   <defs>
     <g id="bulb">
       <path d="M0 0v4" fill="none" stroke="#657568" stroke-width=".9"/>
       <rect x="-2.1" y="3" width="4.2" height="3.6" rx=".7" fill="#73806b"/>
-      <path d="M-3.5 8.5Q-3.5 5.5 0 5.5T3.5 8.5Q3.5 13.8 0 15T-3.5 8.5Z" fill="currentColor"/>
-      <path d="M-1.5 8q-.8 1.5-.3 3" fill="none" stroke="#fff" stroke-opacity=".6" stroke-width=".75" stroke-linecap="round"/>
+      <g class="bulb-glass">
+        <path d="M-3.5 8.5Q-3.5 5.5 0 5.5T3.5 8.5Q3.5 13.8 0 15T-3.5 8.5Z" fill="currentColor"/>
+        <path d="M-1.5 8q-.8 1.5-.3 3" fill="none" stroke="#fff" stroke-opacity=".6" stroke-width=".75" stroke-linecap="round"/>
+      </g>
     </g>
   </defs>
   <path d="M20 0 C23 26 22 48 19 69 C16.5 92 18.5 119 22 139 C25.5 159 23 186 19 209 C15.5 233 17 241 20 264" fill="none" stroke="#657568" stroke-width="1"/>

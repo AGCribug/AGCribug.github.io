@@ -104,132 +104,129 @@ body[data-season="autumn"] :is(.navbar, .footer) {
     }
 }
 
-.holiday-header-decoration,
 .holiday-side-lights,
 .holiday-snow-ornament,
 .holiday-wreath {
     display: none;
 }
 
-@media (min-width: 769px) {
-    body[data-holiday]:has(.main-content .photo-gallery) {
-        --holiday-header-height: 15px;
-    }
-
-    .holiday-header-decoration {
-        position: relative;
-        z-index: 1;
-        display: block;
-        height: var(--holiday-header-height, 35px);
-        pointer-events: none;
-    }
-
-    .holiday-header-decoration + .main-content {
-        padding-top: 5px;
-    }
-
-    .holiday-header-lights {
-        display: flex;
-        height: 35px;
-        overflow: hidden;
-    }
-
-    .holiday-light-strand {
-        --drop: 13px;
-
-        position: relative;
-        flex: 1;
-        height: 32px;
-    }
-
-    .holiday-light-strand:nth-child(even) {
-        --drop: 16px;
-    }
-
-    .holiday-light-strand::before {
-        content: "";
-        position: absolute;
-        inset: 0 -1px auto;
-        height: var(--drop);
-        box-sizing: border-box;
-        border: solid #597262;
-        border-width: 0 1px 1px;
-        border-radius: 0 0 50% 50% / 0 0 100% 100%;
-    }
-
-    .holiday-light-strand:nth-child(odd):not(:first-child)::after {
-        content: "";
-        position: absolute;
-        top: 4px;
-        left: -5px;
-        width: 10px;
-        height: 10px;
-        background: #b68d47;
-        clip-path: polygon(50% 0, 62% 36%, 100% 50%, 62% 64%, 50% 100%, 38% 64%, 0 50%, 38% 36%);
-    }
-
-    .holiday-light-bulb {
-        --x: 50%;
-        --lift: 0px;
-        --tilt: 0deg;
-
-        position: absolute;
-        top: calc(var(--drop) - var(--lift));
-        left: var(--x);
-        width: 9px;
-        height: 13px;
-        border-radius: 47% 47% 52% 52% / 36% 36% 64% 64%;
-        background:
-            radial-gradient(circle at 31% 30%, #fff9 0 14%, transparent 28%),
-            linear-gradient(145deg, #fff4, transparent 70%),
-            currentColor;
-        box-shadow: 0 0 7px color-mix(in srgb, currentColor 43%, transparent);
-        transform: translateX(-50%) rotate(var(--tilt));
-        transform-origin: center top;
-        animation: var(--holiday-light-animation, holiday-light-glow) 3.6s var(--light-delay) ease-in-out infinite;
-    }
-
-    .holiday-light-bulb::before {
-        content: "";
-        position: absolute;
-        top: -3px;
-        left: 2px;
-        width: 5px;
-        height: 4px;
-        border-radius: 1px;
-        background: linear-gradient(90deg, #5f6554, #b59f74 45%, #626653);
-    }
-
-    .holiday-light-bulb:nth-child(1) {
-        --x: 14%;
-        --lift: 3px;
-        --tilt: 21deg;
-    }
-
-    .holiday-light-bulb:nth-child(2) {
-        --x: 32%;
-        --lift: 1px;
-        --tilt: 11deg;
-    }
-
-    .holiday-light-bulb:nth-child(4) {
-        --x: 68%;
-        --lift: 1px;
-        --tilt: -11deg;
-    }
-
-    .holiday-light-bulb:nth-child(5) {
-        --x: 86%;
-        --lift: 3px;
-        --tilt: -21deg;
-    }
-
-    .holiday-light-bulb[data-color="ruby"] { color: #b94652; }
-    .holiday-light-bulb[data-color="amber"] { color: #d18b2a; }
-    .holiday-light-bulb[data-color="spruce"] { color: #4d8b70; }
-    .holiday-light-bulb[data-color="ice"] { color: #587fab; }
-    .holiday-light-bulb[data-color="berry"] { color: #a76c91; }
+body[data-holiday]:has(.main-content .photo-gallery) {
+    --holiday-header-height: 15px;
 }
+
+.holiday-header-decoration {
+    position: relative;
+    z-index: 1;
+    display: block;
+    height: var(--holiday-header-height, 35px);
+    pointer-events: none;
+}
+
+.holiday-header-decoration + .main-content {
+    padding-top: 5px;
+}
+
+.holiday-header-lights {
+    display: flex;
+    height: 35px;
+    overflow: hidden;
+}
+
+.holiday-light-strand {
+    --drop: 13px;
+
+    position: relative;
+    flex: 1;
+    height: 32px;
+}
+
+.holiday-light-strand:nth-child(even) {
+    --drop: 16px;
+}
+
+.holiday-light-strand::before {
+    content: "";
+    position: absolute;
+    inset: 0 -1px auto;
+    height: var(--drop);
+    box-sizing: border-box;
+    border: solid #597262;
+    border-width: 0 1px 1px;
+    border-radius: 0 0 50% 50% / 0 0 100% 100%;
+}
+
+.holiday-light-strand:nth-child(odd):not(:first-child)::after {
+    content: "";
+    position: absolute;
+    top: 4px;
+    left: -5px;
+    width: 10px;
+    height: 10px;
+    background: #b68d47;
+    clip-path: polygon(50% 0, 62% 36%, 100% 50%, 62% 64%, 50% 100%, 38% 64%, 0 50%, 38% 36%);
+}
+
+.holiday-light-bulb {
+    --x: 50%;
+    --lift: 0px;
+    --tilt: 0deg;
+
+    position: absolute;
+    top: calc(var(--drop) - var(--lift));
+    left: var(--x);
+    width: 9px;
+    height: 13px;
+    border-radius: 47% 47% 52% 52% / 36% 36% 64% 64%;
+    background:
+        radial-gradient(circle at 31% 30%, #fff9 0 14%, transparent 28%),
+        linear-gradient(145deg, #fff4, transparent 70%),
+        currentColor;
+    box-shadow: 0 0 7px color-mix(in srgb, currentColor 43%, transparent);
+    transform: translateX(-50%) rotate(var(--tilt));
+    transform-origin: center top;
+    animation: var(--holiday-light-animation, holiday-light-glow) 3.6s var(--light-delay) ease-in-out infinite;
+}
+
+.holiday-light-bulb::before {
+    content: "";
+    position: absolute;
+    top: -3px;
+    left: 2px;
+    width: 5px;
+    height: 4px;
+    border-radius: 1px;
+    background: linear-gradient(90deg, #5f6554, #b59f74 45%, #626653);
+}
+
+.holiday-light-bulb:nth-child(1) {
+    --x: 14%;
+    --lift: 3px;
+    --tilt: 21deg;
+}
+
+.holiday-light-bulb:nth-child(2) {
+    --x: 32%;
+    --lift: 1px;
+    --tilt: 11deg;
+}
+
+.holiday-light-bulb:nth-child(4) {
+    --x: 68%;
+    --lift: 1px;
+    --tilt: -11deg;
+}
+
+.holiday-light-bulb:nth-child(5) {
+    --x: 86%;
+    --lift: 3px;
+    --tilt: -21deg;
+}
+
+.holiday-light-bulb[data-color="ruby"] { color: #b94652; }
+.holiday-light-bulb[data-color="amber"] { color: #d18b2a; }
+.holiday-light-bulb[data-color="spruce"] { color: #4d8b70; }
+.holiday-light-bulb[data-color="ice"] { color: #587fab; }
+.holiday-light-bulb[data-color="berry"] { color: #a76c91; }
 
 @keyframes holiday-light-glow {
     0%, 100% {
@@ -268,6 +265,10 @@ body[data-season="autumn"] :is(.navbar, .footer) {
 }
 
 @media (min-width: 1200px) {
+    body[data-holiday] {
+        position: relative;
+    }
+
     .holiday-header-decoration,
     .holiday-scene {
         /* 主内容宽度上限为 1000px，只使用左右留白。 */
@@ -348,7 +349,9 @@ body[data-season="autumn"] :is(.navbar, .footer) {
 
     .holiday-side-lights {
         position: absolute;
-        inset: calc(-1 * var(--holiday-header-height, 35px)) 0 0;
+        inset-inline: 0;
+        bottom: 0;
+        z-index: 2;
         display: block;
         overflow: hidden;
         pointer-events: none;
@@ -359,12 +362,12 @@ body[data-season="autumn"] :is(.navbar, .footer) {
         content: "";
         position: absolute;
         top: 0;
-        bottom: 128px;
+        bottom: 0;
         width: 44px;
         padding-top: 44px;
         background:
             url("../images/holiday/side-lights-lead.svg") top center / 100% auto no-repeat border-box,
-            url("../images/holiday/side-lights.svg") top center / 100% auto repeat-y content-box;
+            var(--side-lights-image, url("../images/holiday/side-lights.svg")) top center / 100% auto repeat-y content-box;
     }
 
     .holiday-side-lights::before {
@@ -397,6 +400,53 @@ body[data-season="autumn"] :is(.navbar, .footer) {
 }
 
 @media (max-width: 768px) {
+    body[data-holiday]:has(.main-content .photo-gallery) {
+        --holiday-header-height: 11px;
+    }
+
+    .holiday-header-decoration {
+        height: var(--holiday-header-height, 21px);
+    }
+
+    .holiday-header-decoration + .main-content {
+        padding-top: 4px;
+    }
+
+    .holiday-header-lights {
+        height: 24px;
+    }
+
+    .holiday-light-strand {
+        --drop: 8px;
+        height: 21px;
+    }
+
+    .holiday-light-strand:nth-child(even) {
+        --drop: 10px;
+    }
+
+    .holiday-light-strand:nth-child(n + 5) {
+        display: none;
+    }
+
+    .holiday-light-strand:nth-child(odd):not(:first-child)::after {
+        left: -3.5px;
+        width: 7px;
+        height: 7px;
+    }
+
+    .holiday-light-bulb {
+        width: 6px;
+        height: 9px;
+    }
+
+    .holiday-light-bulb::before {
+        top: -2px;
+        left: 1.5px;
+        width: 3px;
+        height: 3px;
+    }
+
     .holiday-scene {
         box-sizing: border-box;
         width: min(100%, 440px);
@@ -412,9 +462,16 @@ body[data-season="autumn"] :is(.navbar, .footer) {
     }
 }
 
+@media (max-width: 400px) {
+    .holiday-light-strand:nth-child(n + 4) {
+        display: none;
+    }
+}
+
 @media (prefers-reduced-motion: reduce) {
     body {
         --season-animation: none;
         --holiday-light-animation: none;
+        --side-lights-image: url("../images/holiday/side-lights.svg#steady");
     }
 }
