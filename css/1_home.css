@@ -19,6 +19,106 @@
     text-align: center;
 }
 
+.welcome-text[data-holiday] {
+    position: relative;
+    isolation: isolate;
+    display: grid;
+    place-items: center;
+    overflow: hidden;
+    box-sizing: border-box;
+    width: 100%;
+    min-height: 92px;
+    padding: 16px 12%;
+    border: 1px solid var(--holiday-border);
+    border-radius: 14px;
+
+    color: var(--holiday-title);
+    background:
+        radial-gradient(circle at 8% 32%, var(--holiday-accent) 1.5px, transparent 2px),
+        radial-gradient(circle at 17% 66%, var(--holiday-accent) 2px, transparent 2.5px),
+        radial-gradient(circle at 84% 28%, var(--holiday-accent) 1.5px, transparent 2px),
+        radial-gradient(circle at 94% 69%, var(--holiday-accent) 2px, transparent 2.5px),
+        linear-gradient(105deg, var(--holiday-edge), #fffdf8 50%, var(--holiday-edge));
+    font-size: clamp(24px, 5vw, 36px);
+    line-height: 1.2;
+}
+
+.welcome-text[data-holiday="christmas"] {
+    --holiday-title: #862d3c;
+    --holiday-border: #cee1d7;
+    --holiday-edge: #e7f2eb;
+    --holiday-accent: #9d5945;
+    --holiday-particle: #30725b;
+}
+
+.welcome-text[data-holiday="newYear"] {
+    --holiday-title: #563978;
+    --holiday-border: #ded3ee;
+    --holiday-edge: #eee6fa;
+    --holiday-accent: #a67831;
+    --holiday-particle: #9c6c20;
+}
+
+.home-holiday-decoration {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+}
+
+.home-holiday-decoration span {
+    position: absolute;
+    top: var(--top);
+    left: var(--left);
+    color: var(--holiday-particle);
+    font-size: var(--size);
+    line-height: 1;
+    animation: home-holiday-snow 4.6s var(--delay) ease-in-out both;
+}
+
+[data-holiday="newYear"] .home-holiday-decoration span {
+    animation-name: home-holiday-starlight;
+}
+
+@keyframes home-holiday-snow {
+    0% {
+        opacity: 0;
+        transform: translate(-6px, -14px) rotate(-20deg);
+    }
+
+    28% {
+        opacity: 0.76;
+    }
+
+    100% {
+        opacity: 0;
+        transform: translate(9px, 52px) rotate(35deg);
+    }
+}
+
+@keyframes home-holiday-starlight {
+    0%, 100% {
+        opacity: 0;
+        transform: translateY(8px) scale(0.35);
+    }
+
+    38% {
+        opacity: 0.9;
+        transform: translateY(-3px) scale(1.2);
+    }
+
+    65% {
+        opacity: 0.48;
+        transform: translateY(-8px) scale(0.8);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .home-holiday-decoration {
+        display: none;
+    }
+}
+
 .photo-gallery {
     position: relative;
 

@@ -877,6 +877,8 @@ document.addEventListener("DOMContentLoaded", function () {
 
     // 1.11_加载页面内容
     async function loadContent(pageId) {
+        window.stopHomeHoliday?.();
+
         const loadId =
             ++latestLoadId;
 
