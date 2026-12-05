@@ -105,9 +105,9 @@ function addChristmasDecorations() {
     scene.className = "holiday-scene";
     scene.setAttribute("aria-hidden", "true");
     scene.innerHTML = [
-        '<img class="holiday-fireplace" src="images/holiday/christmas-fireplace.webp" width="448" height="321" alt="" loading="lazy">',
+        '<div class="holiday-fireplace"><img src="images/holiday/christmas-fireplace.webp" width="448" height="321" alt="" loading="lazy"></div>',
         '<img class="holiday-tree" src="images/holiday/christmas-tree-and-gifts.webp" width="272" height="392" alt="" loading="lazy">',
-        '<img class="holiday-mobile-scene" src="images/holiday/christmas-mobile-scene.webp" width="800" height="400" alt="" loading="lazy">'
+        '<div class="holiday-mobile-scene"><img src="images/holiday/christmas-mobile-scene.webp" width="800" height="400" alt="" loading="lazy"></div>'
     ].join("");
 
     header.after(headerDecoration);
