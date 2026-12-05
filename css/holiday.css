@@ -240,13 +240,13 @@ body[data-holiday]:has(.main-content .photo-gallery) {
 
 @keyframes holiday-light-glow {
     0%, 100% {
-        transform: translateX(-50%) rotate(calc(var(--tilt) - 8deg));
+        transform: translateX(-50%) rotate(calc(var(--tilt) - 18deg));
         filter: brightness(0.86);
         box-shadow: 0 0 4px color-mix(in srgb, currentColor 27%, transparent);
     }
 
     50% {
-        transform: translateX(-50%) rotate(calc(var(--tilt) + 8deg));
+        transform: translateX(-50%) rotate(calc(var(--tilt) + 18deg));
         filter: brightness(1.15);
         box-shadow: 0 0 11px color-mix(in srgb, currentColor 58%, transparent);
     }

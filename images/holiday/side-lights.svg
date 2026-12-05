@@ -16,13 +16,13 @@
 
     @keyframes side-light-twinkle {
       0%, 100% {
-        rotate: -8deg;
+        transform: rotate(-16deg);
         opacity: .28;
         filter: drop-shadow(0 0 0 transparent);
       }
 
       45%, 55% {
-        rotate: 8deg;
+        transform: rotate(16deg);
         opacity: 1;
         filter: drop-shadow(0 0 2px currentColor);
       }
