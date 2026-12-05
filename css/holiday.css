@@ -240,13 +240,13 @@ body[data-holiday]:has(.main-content .photo-gallery) {
 
 @keyframes holiday-light-glow {
     0%, 100% {
-        rotate: -3deg;
+        transform: translateX(-50%) rotate(calc(var(--tilt) - 8deg));
         filter: brightness(0.86);
         box-shadow: 0 0 4px color-mix(in srgb, currentColor 27%, transparent);
     }
 
     50% {
-        rotate: 3deg;
+        transform: translateX(-50%) rotate(calc(var(--tilt) + 8deg));
         filter: brightness(1.15);
         box-shadow: 0 0 11px color-mix(in srgb, currentColor 58%, transparent);
     }
@@ -531,7 +531,6 @@ body[data-holiday]:has(.main-content .photo-gallery) {
         width: min(100%, 440px);
         margin-inline: auto;
         padding: 0 clamp(10px, 4vw, 18px) 6px;
-        background: radial-gradient(ellipse at 52% 100%, #f5efe5, transparent 59%);
     }
 
     .holiday-scene .holiday-mobile-scene {
