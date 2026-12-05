@@ -278,8 +278,12 @@ body[data-holiday]:has(.main-content .photo-gallery) {
 
     .holiday-wreath,
     .holiday-snow-ornament {
+        --ornament-drop: 47px;
+        --ornament-hook-depth: 14px;
+        --ornament-cord: #8e7954;
+
         position: absolute;
-        top: 47px;
+        top: var(--ornament-drop);
         display: block;
         width: min(118px, var(--art-width));
     }
@@ -289,6 +293,9 @@ body[data-holiday]:has(.main-content .photo-gallery) {
     }
 
     .holiday-snow-ornament {
+        --ornament-hook-depth: 7px;
+        --ornament-cord: #91a7b0;
+
         left: var(--side-inset);
     }
 
@@ -296,20 +303,30 @@ body[data-holiday]:has(.main-content .photo-gallery) {
     .holiday-snow-ornament::before {
         content: "";
         position: absolute;
-        bottom: 100%;
+        top: calc(-1 * var(--ornament-drop));
+        bottom: calc(100% - var(--ornament-hook-depth));
         left: 50%;
         width: 1px;
-        height: 29px;
-        background: #8e7954;
+        background: var(--ornament-cord);
+        transform: translateX(-50%);
     }
 
-    .holiday-snow-ornament::before {
-        bottom: calc(100% - 6px);
-        background: #91a7b0;
+    .holiday-wreath::after,
+    .holiday-snow-ornament::after {
+        content: "";
+        position: absolute;
+        top: calc(-1 * var(--ornament-drop));
+        left: 50%;
+        width: 5px;
+        height: 2px;
+        border-radius: 2px;
+        background: var(--ornament-cord);
+        transform: translateX(-50%);
     }
 
     .holiday-wreath img,
     .holiday-snow-ornament img {
+        position: relative;
         display: block;
         width: 100%;
         height: auto;
