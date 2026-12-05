@@ -263,8 +263,8 @@ body[data-holiday]:has(.main-content .photo-gallery) {
 }
 
 @keyframes holiday-side-wire-sway {
-    0%, 100% { scale: .8 1; }
-    50% { scale: 1.2 1; }
+    0%, 100% { translate: 0; }
+    50% { translate: var(--side-sway-distance, 4px); }
 }
 
 @keyframes holiday-ornament-sway {
@@ -452,13 +452,12 @@ body[data-holiday]:has(.main-content .photo-gallery) {
 
     .holiday-side-lights::before {
         left: 0;
-        transform-origin: left top;
     }
 
     .holiday-side-lights::after {
+        --side-sway-distance: -4px;
         right: 0;
         transform: scaleX(-1);
-        transform-origin: right top;
         animation-delay: -1.35s;
     }
 
