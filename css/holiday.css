@@ -112,20 +112,20 @@ body[data-season="autumn"] :is(.navbar, .footer) {
 }
 
 @media (min-width: 769px) {
+    body[data-holiday]:has(.main-content .photo-gallery) {
+        --holiday-header-height: 15px;
+    }
+
     .holiday-header-decoration {
         position: relative;
         z-index: 1;
         display: block;
-        height: 35px;
+        height: var(--holiday-header-height, 35px);
         pointer-events: none;
     }
 
     .holiday-header-decoration + .main-content {
         padding-top: 5px;
-    }
-
-    .holiday-header-decoration:has(+ .main-content .photo-gallery) {
-        height: 15px;
     }
 
     .holiday-header-lights {
@@ -348,7 +348,7 @@ body[data-season="autumn"] :is(.navbar, .footer) {
 
     .holiday-side-lights {
         position: absolute;
-        inset: 0;
+        inset: calc(-1 * var(--holiday-header-height, 35px)) 0 0;
         display: block;
         overflow: hidden;
         pointer-events: none;
@@ -358,19 +358,21 @@ body[data-season="autumn"] :is(.navbar, .footer) {
     .holiday-side-lights::after {
         content: "";
         position: absolute;
+        top: 0;
         bottom: 128px;
-        width: min(176px, calc((100% - 1000px) / 2 - 16px));
-        background: url("../images/holiday/side-lights.svg") top center / 100% auto repeat-y;
+        width: 44px;
+        padding-top: 44px;
+        background:
+            url("../images/holiday/side-lights-lead.svg") top center / 100% auto no-repeat border-box,
+            url("../images/holiday/side-lights.svg") top center / 100% auto repeat-y content-box;
     }
 
     .holiday-side-lights::before {
-        top: 128px;
-        left: 4px;
+        left: 0;
     }
 
     .holiday-side-lights::after {
-        top: 156px;
-        right: 8px;
+        right: 0;
         transform: scaleX(-1);
     }
 

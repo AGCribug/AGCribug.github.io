@@ -15,90 +15,9 @@
 .welcome-text {
     margin: 0;
 
+    color: var(--holiday-title, inherit);
     font-size: 36px;
     text-align: center;
-}
-
-body[data-holiday] .welcome-text {
-    position: relative;
-    display: grid;
-    place-items: center;
-    overflow: hidden;
-    box-sizing: border-box;
-    width: 100%;
-    min-height: 92px;
-    padding: 16px 12%;
-    border: 1px solid var(--holiday-border);
-    border-radius: 14px;
-
-    color: var(--holiday-title);
-    background:
-        radial-gradient(circle at 8% 32%, var(--holiday-accent) 1.5px, transparent 2px),
-        radial-gradient(circle at 17% 66%, var(--holiday-accent) 2px, transparent 2.5px),
-        radial-gradient(circle at 84% 28%, var(--holiday-accent) 1.5px, transparent 2px),
-        radial-gradient(circle at 94% 69%, var(--holiday-accent) 2px, transparent 2.5px),
-        linear-gradient(105deg, var(--holiday-edge), #fffdf8 50%, var(--holiday-edge));
-    font-size: clamp(24px, 5vw, 36px);
-    line-height: 1.2;
-}
-
-body[data-holiday="christmas"] .welcome-text {
-    --holiday-border: #cee1d7;
-    --holiday-edge: #e7f2eb;
-    --holiday-accent: #9d5945;
-}
-
-body[data-holiday="newYear"] .welcome-text {
-    --holiday-border: #ded3ee;
-    --holiday-edge: #eee6fa;
-    --holiday-accent: #a67831;
-}
-
-body[data-holiday="newYear"] .welcome-text::before,
-body[data-holiday="newYear"] .welcome-text::after {
-    content: "";
-    position: absolute;
-    width: 15px;
-    height: 15px;
-    background: #a67831;
-    clip-path: polygon(50% 0, 63% 37%, 100% 50%, 63% 63%, 50% 100%, 37% 63%, 0 50%, 37% 37%);
-    animation: home-holiday-starlight 4.6s ease-in-out both;
-    pointer-events: none;
-}
-
-body[data-holiday="newYear"] .welcome-text::before {
-    top: 42%;
-    left: 20%;
-}
-
-body[data-holiday="newYear"] .welcome-text::after {
-    top: 30%;
-    right: 20%;
-    animation-delay: -0.65s;
-}
-
-@keyframes home-holiday-starlight {
-    0%, 100% {
-        opacity: 0;
-        transform: translateY(8px) scale(0.35);
-    }
-
-    38% {
-        opacity: 0.9;
-        transform: translateY(-3px) scale(1.2);
-    }
-
-    65% {
-        opacity: 0.48;
-        transform: translateY(-8px) scale(0.8);
-    }
-}
-
-@media (prefers-reduced-motion: reduce) {
-    body[data-holiday="newYear"] .welcome-text::before,
-    body[data-holiday="newYear"] .welcome-text::after {
-        display: none;
-    }
 }
 
 .photo-gallery {
@@ -261,10 +180,6 @@ body[data-holiday="newYear"] .welcome-text::after {
 
 /* 移动端适配 */
 @media (max-width:768px){
-
-    body[data-holiday] .welcome-text {
-        display: none;
-    }
 
     .home-container {
         width: calc(100% - 40px);

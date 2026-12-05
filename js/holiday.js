@@ -123,7 +123,7 @@ export function startSiteHoliday() {
         const now = Date.now();
         const { holiday, nextChange } = getSiteHoliday(now);
         const astronomicalSeason = getAstronomicalSeason(now);
-        document.body.dataset.season = astronomicalSeason.season;
+        document.body.dataset.season = holiday ? "winter" : astronomicalSeason.season;
 
         if (holiday !== (document.body.dataset.holiday || "")) {
             if (holiday) {
