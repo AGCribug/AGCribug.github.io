@@ -1,3 +1,5 @@
+import { initHolidayGreeting, setHolidayLanguage, startSiteHoliday } from "./holiday.js";
+
 // 1_页面切换与资源加载
 document.addEventListener("DOMContentLoaded", function () {
     const mainContent = document.getElementById("main-content");
@@ -338,6 +340,10 @@ document.addEventListener("DOMContentLoaded", function () {
 
         titleElement.textContent =
             getMobileHeaderTitle(pageId);
+
+        if (getBasePageId(pageId) === "1_home") {
+            initHolidayGreeting(titleElement, getLangFromPageId(pageId));
+        }
     }
 
     // 1.3_关闭语言菜单
@@ -877,8 +883,6 @@ document.addEventListener("DOMContentLoaded", function () {
 
     // 1.11_加载页面内容
     async function loadContent(pageId) {
-        window.stopHomeHoliday?.();
-
         const loadId =
             ++latestLoadId;
 
@@ -896,6 +900,8 @@ document.addEventListener("DOMContentLoaded", function () {
             );
 
         updateDocumentTitle(lang);
+        document.documentElement.lang = { sc: "zh-CN", tc: "zh-TW", en: "en" }[lang];
+        setHolidayLanguage(lang);
 
         const assetId =
             pageId.replace(
@@ -962,6 +968,10 @@ document.addEventListener("DOMContentLoaded", function () {
 
             mainContent.innerHTML =
                 html;
+
+            if (assetId === "1_home") {
+                initHolidayGreeting(mainContent.querySelector(".welcome-text"), lang);
+            }
 
             mainContent.style.visibility =
                 "visible";
@@ -1290,6 +1300,8 @@ document.addEventListener("DOMContentLoaded", function () {
             }
         );
     }
+
+    startSiteHoliday();
 
     // 2.1_首次进入页面
     const initialPageId =

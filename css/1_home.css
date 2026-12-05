@@ -19,9 +19,8 @@
     text-align: center;
 }
 
-.welcome-text[data-holiday] {
+body[data-holiday] .welcome-text {
     position: relative;
-    isolation: isolate;
     display: grid;
     place-items: center;
     overflow: hidden;
@@ -43,57 +42,39 @@
     line-height: 1.2;
 }
 
-.welcome-text[data-holiday="christmas"] {
-    --holiday-title: #862d3c;
+body[data-holiday="christmas"] .welcome-text {
     --holiday-border: #cee1d7;
     --holiday-edge: #e7f2eb;
     --holiday-accent: #9d5945;
-    --holiday-particle: #30725b;
 }
 
-.welcome-text[data-holiday="newYear"] {
-    --holiday-title: #563978;
+body[data-holiday="newYear"] .welcome-text {
     --holiday-border: #ded3ee;
     --holiday-edge: #eee6fa;
     --holiday-accent: #a67831;
-    --holiday-particle: #9c6c20;
 }
 
-.home-holiday-decoration {
+body[data-holiday="newYear"] .welcome-text::before,
+body[data-holiday="newYear"] .welcome-text::after {
+    content: "";
     position: absolute;
-    inset: 0;
-    z-index: -1;
+    width: 15px;
+    height: 15px;
+    background: #a67831;
+    clip-path: polygon(50% 0, 63% 37%, 100% 50%, 63% 63%, 50% 100%, 37% 63%, 0 50%, 37% 37%);
+    animation: home-holiday-starlight 4.6s ease-in-out both;
     pointer-events: none;
 }
 
-.home-holiday-decoration span {
-    position: absolute;
-    top: var(--top);
-    left: var(--left);
-    color: var(--holiday-particle);
-    font-size: var(--size);
-    line-height: 1;
-    animation: home-holiday-snow 4.6s var(--delay) ease-in-out both;
+body[data-holiday="newYear"] .welcome-text::before {
+    top: 42%;
+    left: 20%;
 }
 
-[data-holiday="newYear"] .home-holiday-decoration span {
-    animation-name: home-holiday-starlight;
-}
-
-@keyframes home-holiday-snow {
-    0% {
-        opacity: 0;
-        transform: translate(-6px, -14px) rotate(-20deg);
-    }
-
-    28% {
-        opacity: 0.76;
-    }
-
-    100% {
-        opacity: 0;
-        transform: translate(9px, 52px) rotate(35deg);
-    }
+body[data-holiday="newYear"] .welcome-text::after {
+    top: 30%;
+    right: 20%;
+    animation-delay: -0.65s;
 }
 
 @keyframes home-holiday-starlight {
@@ -114,7 +95,8 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-    .home-holiday-decoration {
+    body[data-holiday="newYear"] .welcome-text::before,
+    body[data-holiday="newYear"] .welcome-text::after {
         display: none;
     }
 }
@@ -279,6 +261,10 @@
 
 /* 移动端适配 */
 @media (max-width:768px){
+
+    body[data-holiday] .welcome-text {
+        display: none;
+    }
 
     .home-container {
         width: calc(100% - 40px);
