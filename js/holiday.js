@@ -42,18 +42,7 @@ function getSiteHoliday(now) {
 function renderGreeting(element) {
     const lang = element.dataset.holidayGreeting;
     const holiday = document.body.dataset.holiday;
-    const greeting = greetings[lang][holiday];
-    if (!greeting) {
-        element.textContent = defaultGreetings.get(element);
-        return;
-    }
-
-    const link = document.createElement("a");
-    link.className = "holiday-greeting-link";
-    link.href = "/" + lang + "/Christmas";
-    link.textContent = greeting;
-    link.setAttribute("aria-label", greeting + " · Aurora Noël");
-    element.replaceChildren(link);
+    element.textContent = greetings[lang][holiday] || defaultGreetings.get(element);
 }
 
 export function initHolidayGreeting(element, lang) {
@@ -90,11 +79,11 @@ function createHolidayHeaderDecoration() {
 
     const wreath = document.createElement("div");
     wreath.className = "holiday-wreath";
-    wreath.innerHTML = '<img src="images/holiday/christmas-wreath.webp" width="352" height="352" alt="" loading="lazy"><span class="holiday-wreath-lights"></span>';
+    wreath.innerHTML = '<img src="images/christmas/christmas-wreath.webp" width="352" height="352" alt="" loading="lazy"><span class="holiday-wreath-lights"></span>';
 
     const snowflake = document.createElement("div");
     snowflake.className = "holiday-snow-ornament";
-    snowflake.innerHTML = '<img src="images/holiday/snowflake-ornament.svg" width="96" height="96" alt="" loading="lazy">';
+    snowflake.innerHTML = '<img src="images/christmas/snowflake-ornament.svg" width="96" height="96" alt="" loading="lazy">';
     decoration.append(lights, snowflake, wreath);
     return decoration;
 }
@@ -116,9 +105,9 @@ function addChristmasDecorations() {
     scene.className = "holiday-scene";
     scene.setAttribute("aria-hidden", "true");
     scene.innerHTML = [
-        '<div class="holiday-fireplace"><img src="images/holiday/christmas-fireplace.webp" width="448" height="321" alt="" loading="lazy"></div>',
-        '<img class="holiday-tree" src="images/holiday/christmas-tree-and-gifts.webp" width="272" height="392" alt="" loading="lazy">',
-        '<div class="holiday-mobile-scene"><img src="images/holiday/christmas-mobile-scene.webp" width="800" height="400" alt="" loading="lazy"></div>'
+        '<div class="holiday-fireplace"><img src="images/christmas/christmas-fireplace.webp" width="448" height="321" alt="" loading="lazy"></div>',
+        '<img class="holiday-tree" src="images/christmas/christmas-tree-and-gifts.webp" width="272" height="392" alt="" loading="lazy">',
+        '<div class="holiday-mobile-scene"><img src="images/christmas/christmas-mobile-scene.webp" width="800" height="400" alt="" loading="lazy"></div>'
     ].join("");
 
     header.after(headerDecoration);
@@ -150,6 +139,7 @@ export function startSiteHoliday() {
                 decorations = undefined;
             }
             document.querySelectorAll("[data-holiday-greeting]").forEach(renderGreeting);
+            document.dispatchEvent(new Event("siteholidaychange"));
         }
 
         // 长时间打开网页时，也要在下一个切换点更新。

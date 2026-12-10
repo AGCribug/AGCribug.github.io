@@ -31,6 +31,26 @@
     touch-action: pan-y;
 }
 
+.home-christmas-scene {
+    width: 100%;
+}
+
+.home-christmas-scene iframe {
+    display: block;
+    width: 100%;
+    height: clamp(470px, 72vh, 640px);
+    border: 0;
+    border-radius: 12px;
+    background: #040e20;
+}
+
+.home-christmas-credit {
+    margin: 6px 0 0;
+    color: #555;
+    font-size: .75rem;
+    line-height: 1.5;
+}
+
 .photo-gallery img {
     position: absolute;
     top: 0;

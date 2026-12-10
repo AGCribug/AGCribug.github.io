@@ -2,38 +2,125 @@ diff --git a/Aurora-Noel/src/locale.ts b/Aurora-Noel/src/locale.ts
 index 1244dd7..a2b7b12 100644
 --- a/Aurora-Noel/src/locale.ts
 +++ b/Aurora-Noel/src/locale.ts
-@@ -29,7 +29,7 @@ function resolve(code: string) {
- export async function initializeLocale() {
-   let saved = '';
-   try { saved = localStorage.getItem(storageKey) || ''; } catch {}
+@@ -32 +32 @@ export async function initializeLocale() {
 -  const preferences = [saved, ...(navigator.languages || []), navigator.language || ''];
 +  const preferences = [new URLSearchParams(location.search).get("lang") || "", saved, ...(navigator.languages || []), navigator.language || ''];
-   const chosen = preferences.map(resolve).find(Boolean) || 'en';
-   try { await selectLocale(chosen); }
-   catch { await selectLocale('zh-CN'); }
+diff --git a/Aurora-Noel/src/scene/Fallback.ts b/Aurora-Noel/src/scene/Fallback.ts
+index 87d0e90..28cb0c1 100644
+--- a/Aurora-Noel/src/scene/Fallback.ts
++++ b/Aurora-Noel/src/scene/Fallback.ts
+@@ -4,0 +5 @@ import { SceneMotion, DampedValue, ornamentArrival, crownArrival } from './motio
++import { photoCards } from './sitePhotos';
+@@ -347,0 +349,17 @@ export class Fallback implements View {
++    if (entrance > .9 && m < .65) {
++      for (const photo of photoCards) {
++        if (!photo.image.naturalWidth) continue;
++        const depth = photo.z * co - photo.x * si;
++        if (depth < 0) continue;
++        const perspective = 1 / (1 - .16 * tiltedZ(photo.y, depth));
++        const px = x + (photo.x * co + photo.z * si) * radius * perspective;
++        const py = base - (.5 + (tiltedY(photo.y, depth) - .5) * perspective) * height;
++        const width = height * .136 * perspective;
++        c.save();
++        c.globalAlpha = Math.min(1, (entrance - .9) * 10) * (1 - m / .65);
++        c.translate(px, py);
++        c.rotate(photo.tilt);
++        c.drawImage(photo.canvas, -width / 2, -width * .454, width, width * .908);
++        c.restore();
++      }
++    }
+diff --git a/Aurora-Noel/src/scene/Scene.ts b/Aurora-Noel/src/scene/Scene.ts
+index e209f6e..ebd8191 100644
+--- a/Aurora-Noel/src/scene/Scene.ts
++++ b/Aurora-Noel/src/scene/Scene.ts
+@@ -8,0 +9 @@ import { SceneMotion, DampedValue, crownArrival } from './motion';
++import { photoCards } from './sitePhotos';
+@@ -51,0 +53,14 @@ export class Scene {
++  private photos = photoCards.map(card => {
++    const texture = new T.CanvasTexture(card.canvas);
++    texture.colorSpace = T.SRGBColorSpace;
++    const material = new T.MeshBasicMaterial({ map: texture, transparent: true, alphaTest: .05, toneMapped: false });
++    const mesh = new T.Mesh(new T.PlaneGeometry(.68, .618), material);
++    mesh.position.set(card.x * 1.85, card.y * 4.98 - 2.34, card.z * 1.85);
++    let loaded = false;
++    void card.ready.then(ok => {
++      if (this.disposed) return;
++      loaded = ok;
++      texture.needsUpdate = ok;
++    });
++    return { mesh, texture, tilt: card.tilt, loaded: () => loaded };
++  });
+@@ -160 +175 @@ export class Scene {
+-    this.root.add(this.tree, this.star);
++    this.root.add(this.tree, this.star, ...this.photos.map(photo => photo.mesh));
+@@ -381,0 +397,6 @@ export class Scene {
++    for (const photo of this.photos) {
++      photo.mesh.visible = photo.loaded() && entrance > .9 && this.blend < .65;
++      photo.mesh.material.opacity = Math.min(1, (entrance - .9) * 10) * (1 - this.blend / .65);
++      photo.mesh.quaternion.copy(this.root.quaternion).invert();
++      photo.mesh.rotateZ(photo.tilt);
++    }
+@@ -397,0 +419 @@ export class Scene {
++    for (const photo of this.photos) photo.texture.dispose();
+diff --git a/Aurora-Noel/src/scene/sitePhotos.ts b/Aurora-Noel/src/scene/sitePhotos.ts
+new file mode 100644
+index 0000000..9e3c255
+--- /dev/null
++++ b/Aurora-Noel/src/scene/sitePhotos.ts
+@@ -0,0 +1,38 @@
++// Site photo ornaments. The four image files can be replaced independently.
++const slots = [
++  ['photo-01.jpg', -.28, .79, .37],
++  ['photo-02.png', .47, .63, .42],
++  ['photo-03.png', -.52, .45, .59],
++  ['photo-04.png', .27, .28, .84],
++] as const;
++
++export const photoCards = slots.map(([file, x, y, z], index) => {
++  const canvas = document.createElement('canvas');
++  canvas.width = 240;
++  canvas.height = 218;
++  const c = canvas.getContext('2d')!;
++  const image = new Image();
++  const ready = new Promise<boolean>(resolve => {
++    image.onload = () => {
++      c.strokeStyle = '#d9b777';
++      c.lineWidth = 5;
++      c.beginPath();
++      c.moveTo(120, 1);
++      c.lineTo(120, 30);
++      c.stroke();
++      c.fillStyle = '#eed9aa';
++      c.fillRect(115, 24, 10, 12);
++      c.fillStyle = '#fff1cf';
++      c.fillRect(4, 33, 232, 182);
++      c.fillStyle = '#142d39';
++      c.fillRect(14, 43, 212, 148);
++      const scale = Math.min(212 / image.naturalWidth, 148 / image.naturalHeight);
++      const w = image.naturalWidth * scale, h = image.naturalHeight * scale;
++      c.drawImage(image, 120 - w / 2, 117 - h / 2, w, h);
++      resolve(true);
++    };
++    image.onerror = () => resolve(false);
++  });
++  image.src = '/images/christmas/' + file;
++  return { x, y, z, tilt: (index % 2 ? 1 : -1) * .12, canvas, image, ready };
++});
 diff --git a/Aurora-Noel/src/ui/music.ts b/Aurora-Noel/src/ui/music.ts
 index 3f433d9..708547f 100644
 --- a/Aurora-Noel/src/ui/music.ts
 +++ b/Aurora-Noel/src/ui/music.ts
-@@ -10,11 +10,11 @@ export function bindMusic(
- ) {
-   const formats = audio.canPlayType('audio/ogg; codecs="opus"') ? [opus, mp3] : [mp3];
-   const preference = 'aurora-music-muted';
+@@ -13 +13 @@ export function bindMusic(
 -  let state: 'off' | 'waiting' | 'playing' = 'waiting';
 +  let state: 'off' | 'waiting' | 'playing' = 'off';
-   let format = -1;
-   let attempt = 0;
-   try {
+@@ -17 +17 @@ export function bindMusic(
 -    if (localStorage.getItem(preference) === '1') state = 'off';
 +    if (localStorage.getItem(preference) === '0') state = 'waiting';
-   } catch { /* Private browsing can restrict storage. */ }
- 
-   function sync() {
 diff --git a/Aurora-Noel/src/ui/style.css b/Aurora-Noel/src/ui/style.css
 index 528dab9..2e43192 100644
 --- a/Aurora-Noel/src/ui/style.css
 +++ b/Aurora-Noel/src/ui/style.css
-@@ -1,939 +1,942 @@
+@@ -1,808 +1,939 @@
 -@import '@fontsource/cormorant-garamond/latin-500.css';
 -@import '@fontsource/cormorant-garamond/latin-500-italic.css';
 -@import '@fontsource/dm-sans/latin-500.css';
@@ -1781,7 +1868,7 @@ index 528dab9..2e43192 100644
 +#wish-slip { text-align: start; }
 +:lang(ar) .wish, :lang(bo) .wish, :lang(my) .wish { letter-spacing: normal; }
 +html:not(:lang(en)) .gesture-title { letter-spacing: normal; }
- 
+@@ -810,130 +941,2 @@ body.immersive .hero > * {
 -dialog:not([open]) {
 -  display: none;
 -}

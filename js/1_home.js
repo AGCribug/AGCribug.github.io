@@ -1,13 +1,39 @@
+import { createHomeChristmasTree } from "./home-christmas.js";
+
 // 1_Home 初始化入口
 window.initHomePage = function (pageId) {
-    initPhotoGallery();
+    const gallery = document.querySelector(".photo-gallery");
+    const setGalleryPaused = initPhotoGallery(gallery);
+    if (gallery && setGalleryPaused) {
+        let tree;
+        const updateGallery = () => {
+            const inChristmasSeason = Boolean(document.body.dataset.holiday);
+            gallery.hidden = inChristmasSeason;
+            setGalleryPaused(inChristmasSeason);
+
+            if (inChristmasSeason && !tree) {
+                tree = createHomeChristmasTree(document.documentElement.lang);
+                gallery.after(tree);
+            } else if (!inChristmasSeason && tree) {
+                tree.remove();
+                tree = undefined;
+            }
+        };
+
+        updateGallery();
+        document.addEventListener("siteholidaychange", updateGallery);
+        window.disposeHomePage = () => {
+            document.removeEventListener("siteholidaychange", updateGallery);
+            setGalleryPaused(true);
+            tree?.remove();
+            window.disposeHomePage = undefined;
+        };
+    }
     loadLatestNewsToHome(pageId);
 };
 
 // 1.1_照片展示廊
-function initPhotoGallery() {
-    const gallery = document.querySelector(".photo-gallery");
-
+function initPhotoGallery(gallery) {
     if (!gallery) {
         return;
     }
@@ -32,6 +58,8 @@ function initPhotoGallery() {
     let nearbyImageIndex = 0;
     let isHorizontalSwipe = false;
     let isAnimating = false;
+    let paused = true;
+    let autoPlayTimer;
 
     function getNearbyIndex(direction) {
         return (
@@ -149,16 +177,10 @@ function initPhotoGallery() {
     }
 
     function restartAutoPlay() {
-        if (window.homeGalleryTimer) {
-            clearInterval(
-                window.homeGalleryTimer
-            );
+        clearInterval(autoPlayTimer);
+        if (!paused) {
+            autoPlayTimer = setInterval(showNextImage, 6000);
         }
-
-        window.homeGalleryTimer = setInterval(
-            showNextImage,
-            6000
-        );
     }
 
     buttons.forEach((button, index) => {
@@ -188,11 +210,7 @@ function initPhotoGallery() {
         swipeDirection = 0;
         isHorizontalSwipe = false;
 
-        if (window.homeGalleryTimer) {
-            clearInterval(
-                window.homeGalleryTimer
-            );
-        }
+        clearInterval(autoPlayTimer);
     };
 
     gallery.ontouchmove = function (event) {
@@ -345,7 +363,11 @@ function initPhotoGallery() {
     };
 
     resetImagePositions();
-    restartAutoPlay();
+    return (shouldPause) => {
+        if (paused === shouldPause) return;
+        paused = shouldPause;
+        restartAutoPlay();
+    };
 }
 
 // 1.2_首页自动读取最新新闻

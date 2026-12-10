@@ -11,8 +11,7 @@ document.addEventListener("DOMContentLoaded", function () {
         "3_publications": "publications",
         "4_members": "members",
         "5_news": "news",
-        "6_contact": "contact",
-        "7_christmas": "Christmas"
+        "6_contact": "contact"
     };
 
     const routePageMap = {
@@ -21,8 +20,7 @@ document.addEventListener("DOMContentLoaded", function () {
         publications: "3_publications",
         members: "4_members",
         news: "5_news",
-        contact: "6_contact",
-        christmas: "7_christmas"
+        contact: "6_contact"
     };
 
     // 1.1_根据内部 pageId 生成公开网址
@@ -324,7 +322,7 @@ document.addEventListener("DOMContentLoaded", function () {
         };
 
         return (
-            titles[lang]?.[basePageId === "7_christmas" ? "5_news" : basePageId] ||
+            titles[lang]?.[basePageId] ||
             ""
         );
     }
@@ -403,7 +401,7 @@ document.addEventListener("DOMContentLoaded", function () {
         "click",
         function (event) {
 
-            // 新闻详情和圣诞专页沿用栏目加载流程。
+            // 新闻详情和返回链接沿用栏目加载流程。
             const detailLink = event.target.closest('a[href]');
             if (detailLink && !event.defaultPrevented && event.button === 0 &&
                 !event.ctrlKey && !event.metaKey && !event.shiftKey && !event.altKey &&
@@ -411,7 +409,7 @@ document.addEventListener("DOMContentLoaded", function () {
                 (!detailLink.target || detailLink.target === "_self")) {
                 const target = new URL(detailLink.href, window.location.href);
                 if (target.origin === window.location.origin &&
-                    /^\/(sc|tc|en)\/(?:news(?:\/[a-zA-Z0-9_-]+)?|Christmas)\/?$/.test(target.pathname)) {
+                    /^\/(sc|tc|en)\/news(?:\/[a-zA-Z0-9_-]+)?\/?$/.test(target.pathname)) {
                     event.preventDefault();
                     history.pushState({}, "", target.pathname);
                     closeMobileMenu();
@@ -672,9 +670,6 @@ document.addEventListener("DOMContentLoaded", function () {
             window.initPublicationsPage();
         }
 
-        if (getBasePageId(pageId) === "7_christmas") {
-            window.initChristmasPage?.(getLangFromPageId(pageId));
-        }
     };
 
     // 1.8_加载 Header
@@ -889,6 +884,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
     // 1.11_加载页面内容
     async function loadContent(pageId) {
+        window.disposeHomePage?.();
         const loadId =
             ++latestLoadId;
 
@@ -899,7 +895,7 @@ document.addEventListener("DOMContentLoaded", function () {
         const validDetail = /^[a-zA-Z0-9_-]+$/.test(detail);
         const htmlUrl = detail
             ? (validDetail ? `news/${detail}_${getLangFromPageId(pageId)}.html` : "news/not-found.html")
-            : basePageId === "7_christmas" ? "parts/7_christmas.html" : `parts/${pageId}.html`;
+            : `parts/${pageId}.html`;
 
         const lang =
             getLangFromPageId(
@@ -907,9 +903,6 @@ document.addEventListener("DOMContentLoaded", function () {
             );
 
         updateDocumentTitle(lang);
-        if (basePageId === "7_christmas") {
-            document.title = "Aurora Noël · " + document.title;
-        }
         document.documentElement.lang = { sc: "zh-CN", tc: "zh-TW", en: "en" }[lang];
 
         const assetId = basePageId;
@@ -1312,18 +1305,15 @@ document.addEventListener("DOMContentLoaded", function () {
     const initialPageId =
         getPageFromPath();
 
-    // 整理首页与 GitHub Pages 目录入口的网址。
-    const canonicalPath = getPathFromPageId(initialPageId);
-    if (window.location.pathname === "/" ||
-        (getBasePageId(initialPageId) === "7_christmas" &&
-            window.location.pathname !== canonicalPath)) {
+    // 将根目录网址整理为带语言的首页网址。
+    if (window.location.pathname === "/") {
         history.replaceState(
             {
                 pageId:
                     initialPageId
             },
             "",
-            canonicalPath + window.location.search + window.location.hash
+            getPathFromPageId(initialPageId) + window.location.search + window.location.hash
         );
     }
 

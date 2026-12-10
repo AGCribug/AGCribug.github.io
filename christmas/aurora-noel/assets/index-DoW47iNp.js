@@ -1,2 +1,0 @@
-const __vite__mapDeps=(i,m=__vite__mapDeps,d=(m.f||(m.f=["./main-ClBUz1xi.js","./locale-BhRnW_mW.js","./three-renderer-BTydLq5m.js","./three-core-INAjpgpu.js"])))=>i.map(i=>d[i]);
-import{i,t as e,o as n,_ as r}from"./locale-BhRnW_mW.js";i().then(()=>{document.querySelector("#boot small").textContent=e("正在点亮星光");const o=document.querySelector('meta[name="description"]'),t=()=>{o.content=e("在极光与飘雪之间，用手势点亮属于你的圣诞星树。")};return t(),n(t),r(()=>import("./main-ClBUz1xi.js"),__vite__mapDeps([0,1,2,3]),import.meta.url)});

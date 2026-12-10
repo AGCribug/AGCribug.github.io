@@ -10,14 +10,6 @@ body[data-holiday="newYear"] {
     color: var(--holiday-title, #000);
 }
 
-body a.holiday-greeting-link[href]:is(:hover, :focus-visible) {
-    color: inherit;
-}
-
-.mobile-header-title .holiday-greeting-link {
-    pointer-events: auto;
-}
-
 .main-content :is(.home-news-item, .news-item, .publication-item, .filter-bar, .member-card, .contact-card) {
     background-color: transparent;
 }
@@ -95,7 +87,7 @@ body[data-season="autumn"] :is(.navbar, .footer) {
 :is(body[data-season] :is(.navbar, .footer), body[data-holiday] .main-content)::before {
     --particle-repeat: 173px;
 
-    background-image: var(--season-front, url("../images/holiday/snowflakes.svg"));
+    background-image: var(--season-front, url("../images/christmas/snowflakes.svg"));
     background-size: 278px var(--particle-repeat);
     opacity: 0.65;
     animation-duration: 19s;
@@ -105,7 +97,7 @@ body[data-season="autumn"] :is(.navbar, .footer) {
 :is(body[data-season] :is(.navbar, .footer), body[data-holiday] .main-content)::after {
     --particle-repeat: 151px;
 
-    background-image: var(--season-back, url("../images/holiday/snowflakes.svg"));
+    background-image: var(--season-back, url("../images/christmas/snowflakes.svg"));
     background-size: 237px var(--particle-repeat);
     opacity: 0.51;
     animation-duration: 26s;
@@ -453,8 +445,8 @@ body[data-holiday]:has(.main-content .photo-gallery) {
         width: 44px;
         padding-top: 44px;
         background:
-            url("../images/holiday/side-lights-lead.svg") top center / 100% auto no-repeat border-box,
-            var(--side-lights-image, url("../images/holiday/side-lights.svg")) top center / 100% auto repeat-y content-box;
+            url("../images/christmas/side-lights-lead.svg") top center / 100% auto no-repeat border-box,
+            var(--side-lights-image, url("../images/christmas/side-lights.svg")) top center / 100% auto repeat-y content-box;
         animation: var(--holiday-light-animation, holiday-side-wire-sway) 5.4s ease-in-out infinite;
     }
 
@@ -568,6 +560,6 @@ body[data-holiday]:has(.main-content .photo-gallery) {
     body {
         --season-animation: none;
         --holiday-light-animation: none;
-        --side-lights-image: url("../images/holiday/side-lights.svg#steady");
+        --side-lights-image: url("../images/christmas/side-lights.svg#steady");
     }
 }
