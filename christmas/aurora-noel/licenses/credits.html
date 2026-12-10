@@ -10,6 +10,9 @@
 <script>document.documentElement.classList.add('loading-language')</script>
 <style>
   .loading-language main { visibility: hidden; }
+  html:lang(zh) .site-adaptation [lang="en"],
+  html:not(:lang(zh-CN)) .site-adaptation [lang="zh-CN"],
+  html:not(:lang(zh-TW)) .site-adaptation [lang="zh-TW"] { display: none; }
   html { background: #091525; color: #f2e8d6; font: 1rem/1.7 system-ui, sans-serif; }
   body { max-width: 42rem; margin: auto; padding: 2rem 1.3rem 4rem; }
   h1, h2 { line-height: 1.35; }
@@ -21,6 +24,7 @@
   <a href="../">返回圣诞树</a>
   <h1>作品与署名</h1>
   <p>Aurora Noël 由 65kun 发布。这些署名和许可随站点提供，方便你复用作品并为创作者署名。</p>
+  <p class="site-adaptation"><span lang="zh-CN">本站改动：嵌入首页、加挂照片、隐藏原主标题与倒计时，音乐默认关闭。</span><span lang="zh-TW">本站改動：嵌入首頁、加掛照片、隱藏原主標題與倒數計時，音樂預設關閉。</span><span lang="en">Site adaptations: homepage embed, photo ornaments, hidden hero heading and countdown, and music off by default.</span></p>
   <h2>签文与视觉素材</h2>
   <p>65kun 依 CC BY 4.0 许可其有权授权的以下作品，可署名分享、改编和商用。</p>
   <ul><li>礼盒与彩球中的圣诞祝福签，包括项目提供的签文原稿。</li><li>Aurora Noël 金色圣诞树标、星形网页图标和项目视觉参考图。</li></ul>
