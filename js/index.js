@@ -11,7 +11,8 @@ document.addEventListener("DOMContentLoaded", function () {
         "3_publications": "publications",
         "4_members": "members",
         "5_news": "news",
-        "6_contact": "contact"
+        "6_contact": "contact",
+        "7_christmas": "Christmas"
     };
 
     const routePageMap = {
@@ -20,7 +21,8 @@ document.addEventListener("DOMContentLoaded", function () {
         publications: "3_publications",
         members: "4_members",
         news: "5_news",
-        contact: "6_contact"
+        contact: "6_contact",
+        christmas: "7_christmas"
     };
 
     // 1.1_根据内部 pageId 生成公开网址
@@ -322,7 +324,7 @@ document.addEventListener("DOMContentLoaded", function () {
         };
 
         return (
-            titles[lang]?.[basePageId] ||
+            titles[lang]?.[basePageId === "7_christmas" ? "5_news" : basePageId] ||
             ""
         );
     }
@@ -401,15 +403,15 @@ document.addEventListener("DOMContentLoaded", function () {
         "click",
         function (event) {
 
-            // 新闻详情和返回链接沿用栏目加载流程。
-            const newsLink = event.target.closest('a[href]');
-            if (newsLink && !event.defaultPrevented && event.button === 0 &&
+            // 新闻详情和圣诞专页沿用栏目加载流程。
+            const detailLink = event.target.closest('a[href]');
+            if (detailLink && !event.defaultPrevented && event.button === 0 &&
                 !event.ctrlKey && !event.metaKey && !event.shiftKey && !event.altKey &&
-                !newsLink.hasAttribute("download") &&
-                (!newsLink.target || newsLink.target === "_self")) {
-                const target = new URL(newsLink.href, window.location.href);
+                !detailLink.hasAttribute("download") &&
+                (!detailLink.target || detailLink.target === "_self")) {
+                const target = new URL(detailLink.href, window.location.href);
                 if (target.origin === window.location.origin &&
-                    /^\/(sc|tc|en)\/news(?:\/[a-zA-Z0-9_-]+)?\/?$/.test(target.pathname)) {
+                    /^\/(sc|tc|en)\/(?:news(?:\/[a-zA-Z0-9_-]+)?|Christmas)\/?$/.test(target.pathname)) {
                     event.preventDefault();
                     history.pushState({}, "", target.pathname);
                     closeMobileMenu();
@@ -669,6 +671,10 @@ document.addEventListener("DOMContentLoaded", function () {
         ) {
             window.initPublicationsPage();
         }
+
+        if (getBasePageId(pageId) === "7_christmas") {
+            window.initChristmasPage?.(getLangFromPageId(pageId));
+        }
     };
 
     // 1.8_加载 Header
@@ -886,13 +892,14 @@ document.addEventListener("DOMContentLoaded", function () {
         const loadId =
             ++latestLoadId;
 
+        const basePageId = getBasePageId(pageId);
         const routeInfo = getRouteInfoFromPath();
-        const detail = getBasePageId(pageId) === "5_news"
+        const detail = basePageId === "5_news"
             ? routeInfo.detailPath : "";
         const validDetail = /^[a-zA-Z0-9_-]+$/.test(detail);
         const htmlUrl = detail
             ? (validDetail ? `news/${detail}_${getLangFromPageId(pageId)}.html` : "news/not-found.html")
-            : `parts/${pageId}.html`;
+            : basePageId === "7_christmas" ? "parts/7_christmas.html" : `parts/${pageId}.html`;
 
         const lang =
             getLangFromPageId(
@@ -900,13 +907,12 @@ document.addEventListener("DOMContentLoaded", function () {
             );
 
         updateDocumentTitle(lang);
+        if (basePageId === "7_christmas") {
+            document.title = "Aurora Noël · " + document.title;
+        }
         document.documentElement.lang = { sc: "zh-CN", tc: "zh-TW", en: "en" }[lang];
 
-        const assetId =
-            pageId.replace(
-                /_(sc|tc|en)$/,
-                ""
-            );
+        const assetId = basePageId;
 
         const cssUrl =
             `css/${assetId}.css`;
@@ -1306,20 +1312,18 @@ document.addEventListener("DOMContentLoaded", function () {
     const initialPageId =
         getPageFromPath();
 
-    // 如果直接访问网站根目录，
-    // 自动整理成 /sc/home
-    if (
-        window.location.pathname === "/"
-    ) {
+    // 整理首页与 GitHub Pages 目录入口的网址。
+    const canonicalPath = getPathFromPageId(initialPageId);
+    if (window.location.pathname === "/" ||
+        (getBasePageId(initialPageId) === "7_christmas" &&
+            window.location.pathname !== canonicalPath)) {
         history.replaceState(
             {
                 pageId:
                     initialPageId
             },
             "",
-            getPathFromPageId(
-                initialPageId
-            )
+            canonicalPath + window.location.search + window.location.hash
         );
     }
 

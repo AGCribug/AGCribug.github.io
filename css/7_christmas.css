@@ -1,0 +1,64 @@
+.christmas-page {
+    width: min(100% - 40px, 1000px);
+    margin: 0 auto;
+}
+
+.christmas-stage {
+    overflow: hidden;
+    border-radius: 12px;
+    background: #040e20;
+}
+
+.christmas-stage iframe {
+    display: block;
+    width: 100%;
+    height: clamp(520px, 78vh, 810px);
+    border: 0;
+}
+
+.christmas-album {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+    gap: 12px;
+    list-style: none;
+    padding: 0;
+    margin: 16px 0 0;
+}
+
+.christmas-album a {
+    display: block;
+}
+
+.christmas-album img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    border-radius: 8px;
+}
+
+.christmas-credit {
+    margin: 14px 0 6px;
+    color: #424242;
+    font-size: 0.875rem;
+    line-height: 1.6;
+}
+
+.christmas-credit a {
+    text-decoration: underline;
+}
+
+@media (max-width: 768px) {
+    .christmas-page {
+        width: calc(100% - 24px);
+    }
+
+    .christmas-stage iframe {
+        height: clamp(470px, 74svh, 680px);
+    }
+
+    .christmas-album {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 6px;
+    }
+}

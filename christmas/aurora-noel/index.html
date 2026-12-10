@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#040e20" />
+    <meta name="description" content="在极光与飘雪之间，用手势点亮属于你的圣诞星树。" />
+    <title>Aurora Noël</title>
+    <link rel="icon" href="./star.svg" />
+    <link rel="preload" as="image" href="./assets/studio-reflections-Dmsva94D.png" />
+    <style>
+      .brand-name {
+        white-space: nowrap;
+      }
+      html,
+      body {
+        margin: 0;
+        background: #040c1b;
+        color: #f4e8cf;
+      }
+      #boot {
+        position: fixed;
+        inset: 42% 0 auto;
+        text-align: center;
+        color: #efdaa8;
+        font: italic 32px Georgia, serif;
+        z-index: 2;
+      }
+      #stage canvas, #ui { visibility: hidden; }
+      body.scene-ready #stage canvas, body.scene-ready #ui { visibility: visible; }
+      body[data-entrance="playing"] .hero,
+      body[data-entrance="playing"] .rail,
+      body[data-entrance="playing"] .bottom,
+      body[data-entrance="playing"] #guide { visibility: hidden; opacity: 0; }
+      #boot small {
+        display: block;
+        font: 12px sans-serif;
+        letter-spacing: 0.18em;
+        margin: 12px;
+      }
+    </style>
+    <script type="module" crossorigin src="./assets/index-DoW47iNp.js"></script>
+    <link rel="modulepreload" crossorigin href="./assets/locale-BhRnW_mW.js">
+    <link rel="stylesheet" crossorigin href="./assets/index-DCxCEeB2.css">
+  </head>
+  <body data-entrance="loading">
+    <div id="stage"></div>
+    <div id="boot" role="status"><span class="brand-name">Aurora Noël</span><small></small></div>
+    <div id="ui" inert></div>
+  </body>
+</html>

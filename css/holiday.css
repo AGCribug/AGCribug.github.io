@@ -10,6 +10,14 @@ body[data-holiday="newYear"] {
     color: var(--holiday-title, #000);
 }
 
+body a.holiday-greeting-link[href]:is(:hover, :focus-visible) {
+    color: inherit;
+}
+
+.mobile-header-title .holiday-greeting-link {
+    pointer-events: auto;
+}
+
 .main-content :is(.home-news-item, .news-item, .publication-item, .filter-bar, .member-card, .contact-card) {
     background-color: transparent;
 }

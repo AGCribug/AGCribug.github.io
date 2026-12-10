@@ -42,7 +42,18 @@ function getSiteHoliday(now) {
 function renderGreeting(element) {
     const lang = element.dataset.holidayGreeting;
     const holiday = document.body.dataset.holiday;
-    element.textContent = greetings[lang][holiday] || defaultGreetings.get(element);
+    const greeting = greetings[lang][holiday];
+    if (!greeting) {
+        element.textContent = defaultGreetings.get(element);
+        return;
+    }
+
+    const link = document.createElement("a");
+    link.className = "holiday-greeting-link";
+    link.href = "/" + lang + "/Christmas";
+    link.textContent = greeting;
+    link.setAttribute("aria-label", greeting + " · Aurora Noël");
+    element.replaceChildren(link);
 }
 
 export function initHolidayGreeting(element, lang) {

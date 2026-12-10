@@ -1,0 +1,62 @@
+Aurora Noël — 作品、署名与第三方声明
+项目与源码 https://github.com/65kun/gesture-controlled-christmas-tree
+网页署名页见本目录 credits.html。分发网站时，请随静态文件保留 licenses/。
+
+原创程序和配套技术文档 © 2026 65kun
+MIT，全文见 Aurora-Noel-MIT.txt。
+
+原创签文和视觉素材 © 2026 65kun（就其有权许可的权利）
+CC BY 4.0，全文见 CC-BY-4.0.txt。
+https://creativecommons.org/licenses/by/4.0/
+以下路径相对于仓库的 Aurora-Noel/ 工程目录，许可也适用于相应的网页构建版本。
+  code_artifact.md — 圣诞祝福签原稿，网页抽取时去重。
+  src/media/gold-fir.webp、public/star.svg — 金色圣诞树标和星形图标。
+  assets/aurora-noel-visual-reference.png — 项目视觉参考图。
+署名请列出 65kun、项目来源和许可链接，保留已有改动说明并注明自己的改动。
+
+音乐《圣诞歌 T2》 / Soundtrack — © 2026 65kun · CC BY 4.0
+65kun 使用 Suno 制作。原曲和网页音频可署名分享、改编和商用。
+Created by 65kun using Suno. The original recording and the web audio
+are licensed for sharing and adaptation, including commercial use.
+BGM/圣诞歌 T2.wav、BGM/圣诞歌 T2.mp3 — 原曲 / Original recording.
+src/media/christmas.ogg、src/media/christmas.mp3 — 网页转码，加入渐强 / Web encodings with a fade-in.
+署名示例 / Suggested credit:
+“圣诞歌 T2” — 65kun, Aurora Noël (https://github.com/65kun/gesture-controlled-christmas-tree), CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/).
+改编时请注明改动。Indicate any changes you make.
+
+Third-party components distributed with the site
+
+Three.js r180 and its example modules — MIT.
+src/media/studio-reflections.png 为 Three.js RoomEnvironment 的预烘焙反射图。
+The bundled reflection atlas was rendered from Three.js RoomEnvironment.
+Copyright © 2010–2025 three.js authors. See Three-MIT.txt.
+https://github.com/mrdoob/three.js/tree/r180
+
+MediaPipe Tasks Vision (@mediapipe/tasks-vision 0.10.22-rc.20250304)
+Local JavaScript and WebAssembly runtime by Google LLC — Apache-2.0.
+MediaPipe Hand Landmarker (float16, release 1) by Google — Apache-2.0.
+See MediaPipe-Apache-2.0.txt.
+Source https://github.com/google-ai-edge/mediapipe
+Model https://storage.googleapis.com/mediapipe-models/hand_landmarker/hand_landmarker/float16/1/hand_landmarker.task
+Model card https://storage.googleapis.com/mediapipe-assets/Model%20Card%20Hand%20Tracking%20%28Lite_Full%29%20with%20Fairness%20Oct%202021.pdf
+
+Cormorant Garamond — SIL Open Font License 1.1.
+Copyright 2015 the Cormorant Project Authors.
+Fontsource distribution also credits Google Inc. See Cormorant-Garamond-OFL.txt.
+https://github.com/CatharsisFonts/Cormorant
+
+DM Sans — SIL Open Font License 1.1.
+Copyright 2014 The DM Sans Project Authors. See DM-Sans-OFL.txt.
+https://github.com/googlefonts/dm-fonts
+
+The source repository additionally contains a test-only photograph, “OK Sign”
+by Steven H. Keys (www.keysphotography.com), CC BY 2.5. The retouch history,
+source and license links accompany the photograph in tests/fixtures/README.md.
+
+English attribution for project works
+Original program and accompanying technical documentation © 2026 65kun — MIT.
+65kun licenses the soundtrack and web audio under CC BY 4.0. The same
+license covers the listed wishes and artwork to the extent 65kun can license
+them, including the wish collection, gold fir icon, star favicon and visual reference image.
+Credit 65kun, link to the project and license, retain prior change notices
+and identify your own edits. See credits.html for an attribution example.

@@ -1,0 +1,1 @@
+import{i as e,t,b as i}from"./locale-BhRnW_mW.js";e().then(()=>{document.title=t("作品与署名")+" · Aurora Noël",i(document.querySelector("main")),document.documentElement.classList.remove("loading-language")});
