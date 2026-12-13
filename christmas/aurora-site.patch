@@ -15,17 +15,49 @@ index 1244dd7..a2b7b12 100644
 @@ -32 +32 @@ export async function initializeLocale() {
 -  const preferences = [saved, ...(navigator.languages || []), navigator.language || ''];
 +  const preferences = [new URLSearchParams(location.search).get("lang") || "", saved, ...(navigator.languages || []), navigator.language || ''];
+diff --git a/Aurora-Noel/src/main.ts b/Aurora-Noel/src/main.ts
+index 2c6edf4..75cc207 100644
+--- a/Aurora-Noel/src/main.ts
++++ b/Aurora-Noel/src/main.ts
+@@ -35,4 +34,0 @@ const ui = $('#ui');
+-function alignOverlay() {
+-  scene.motion.uiHidden = document.body.classList.contains('clean');
+-  scene.motion.onCenter = x => ui.style.setProperty('--parcel-x', x * 100 + '%');
+-}
+@@ -52,0 +49 @@ function sync() {
++  host.dataset.windowSnow = scene.snow ? 'on' : 'off';
+@@ -179 +175,0 @@ function hide() {
+-  scene.motion.uiHidden = clean;
+@@ -286 +281,0 @@ async function present(view: View) {
+-  alignOverlay();
 diff --git a/Aurora-Noel/src/scene/Fallback.ts b/Aurora-Noel/src/scene/Fallback.ts
-index 87d0e90..4fb11ee 100644
+index 87d0e90..93f2713 100644
 --- a/Aurora-Noel/src/scene/Fallback.ts
 +++ b/Aurora-Noel/src/scene/Fallback.ts
 @@ -4,0 +5,2 @@ import { SceneMotion, DampedValue, ornamentArrival, crownArrival } from './motio
 +import { photoCards } from './sitePhotos';
 +import { cabinBackdrop, cabinCrop } from './siteBackdrop';
-@@ -33,0 +36,2 @@ export class Fallback implements View {
+@@ -11 +12,0 @@ export class Fallback implements View {
+-  private coarse = matchMedia('(pointer:coarse)');
+@@ -33,0 +35,2 @@ export class Fallback implements View {
 +  private cabin = cabinBackdrop(() => this.resize());
 +  private cabinVisible = false;
-@@ -118,0 +123,10 @@ export class Fallback implements View {
+@@ -43,2 +45,0 @@ export class Fallback implements View {
+-  private snowfall: number[][] = [];
+-  private snowSprite = document.createElement('canvas');
+@@ -58,11 +58,0 @@ export class Fallback implements View {
+-    const winter = seeded(11);
+-    for (let i = 0; i < 400; i++)
+-      this.snowfall.push([winter(), winter(), winter() ** 1.4, winter() * Math.PI * 2]);
+-    this.snowSprite.width = this.snowSprite.height = 24;
+-    const snowContext = this.snowSprite.getContext('2d')!;
+-    const snowGlow = snowContext.createRadialGradient(12, 12, 0, 12, 12, 12);
+-    snowGlow.addColorStop(0, '#edf7ff');
+-    snowGlow.addColorStop(.38, 'rgba(216,236,252,.78)');
+-    snowGlow.addColorStop(1, 'rgba(189,216,239,0)');
+-    snowContext.fillStyle = snowGlow;
+-    snowContext.fillRect(0, 0, 24, 24);
+@@ -118,0 +109,10 @@ export class Fallback implements View {
 +    const image = this.cabin.image(this.host, w, h);
 +    this.cabinVisible = !!image;
 +    if (image) {
@@ -36,7 +68,10 @@ index 87d0e90..4fb11ee 100644
 +        (image.naturalHeight - sourceHeight) / 2, sourceWidth, sourceHeight, 0, 0, w, h);
 +      return;
 +    }
-@@ -183,7 +197,9 @@ export class Fallback implements View {
+@@ -178 +178 @@ export class Fallback implements View {
+-    const x = w * this.motion.centerFraction(w, h),
++    const x = w / 2,
+@@ -183,7 +183,9 @@ export class Fallback implements View {
 -    c.globalAlpha = 0.74 + 0.25 * Math.sin(this.time * 1.23);
 -    c.drawImage(this.curtain, w * (0.018 * Math.sin(this.time * 0.47) - 0.025),
 -      h * 0.009 * Math.sin(this.time * 0.61), w * 1.05, this.curtain.height);
@@ -53,7 +88,17 @@ index 87d0e90..4fb11ee 100644
 +        c.fillStyle = '#bacddc';
 +        c.fillRect(sx * w, sy * h, s, s);
 +      }
-@@ -347,0 +364,17 @@ export class Fallback implements View {
+@@ -348,10 +350,15 @@ export class Fallback implements View {
+-    if (this.snow) {
+-      const count = Math.min(this.coarse.matches ? 260 : this.snowfall.length, Math.round(85 + w*h/2800));
+-      for (let i = 0; i < count; i++) {
+-        const [sx, sy, depth, phase] = this.snowfall[i];
+-        const size = 1.7 + 4.2 * depth * depth;
+-        const drift = this.time * (4 + 9 * depth) + (3 + 9 * depth) * Math.sin(this.time * .7 + phase);
+-        const x = ((sx + 1) * (w + 12) + drift) % (w + 12) - 6;
+-        const y = (sy * (h + 12) + this.time * (17 + 44 * depth)) % (h + 12) - 6;
+-        c.globalAlpha = .54 + .32 * depth;
+-        c.drawImage(this.snowSprite, x, y, size, size);
 +    if (entrance > .9 && m < .65) {
 +      for (const photo of photoCards) {
 +        if (!photo.image.naturalWidth) continue;
@@ -69,18 +114,24 @@ index 87d0e90..4fb11ee 100644
 +        c.rotate(photo.tilt);
 +        c.drawImage(photo.canvas, -width / 2, -width * .454, width, width * .908);
 +        c.restore();
-+      }
-+    }
-@@ -363,0 +397 @@ export class Fallback implements View {
+@@ -359 +365,0 @@ export class Fallback implements View {
+-      c.globalAlpha = 1;
+@@ -363,0 +370 @@ export class Fallback implements View {
 +    this.cabin.dispose();
 diff --git a/Aurora-Noel/src/scene/Scene.ts b/Aurora-Noel/src/scene/Scene.ts
-index e209f6e..b41d079 100644
+index e209f6e..2aa69db 100644
 --- a/Aurora-Noel/src/scene/Scene.ts
 +++ b/Aurora-Noel/src/scene/Scene.ts
-@@ -8,0 +9,2 @@ import { SceneMotion, DampedValue, crownArrival } from './motion';
+@@ -8 +8,3 @@ import { sceneDetail } from './detail';
+-import { SceneMotion, DampedValue, crownArrival } from './motion';
++import { SceneMotion, crownArrival } from './motion';
 +import { photoCards } from './sitePhotos';
 +import { cabinBackdrop, cabinCrop } from './siteBackdrop';
-@@ -51,0 +54,14 @@ export class Scene {
+@@ -14 +15,0 @@ import {
+-  snowField,
+@@ -43 +43,0 @@ export class Scene {
+-  private snowFade = new DampedValue(1);
+@@ -51,0 +52,14 @@ export class Scene {
 +  private photos = photoCards.map(card => {
 +    const texture = new T.CanvasTexture(card.canvas);
 +    texture.colorSpace = T.SRGBColorSpace;
@@ -95,13 +146,18 @@ index e209f6e..b41d079 100644
 +    });
 +    return { mesh, texture, tilt: card.tilt, loaded: () => loaded };
 +  });
-@@ -56,0 +73,2 @@ export class Scene {
+@@ -56,0 +71,2 @@ export class Scene {
 +  private cabin = cabinBackdrop(() => this.resizeBackdrop());
 +  private cabinTexture = new T.Texture();
-@@ -160 +178 @@ export class Scene {
+@@ -63 +78,0 @@ export class Scene {
+-  readonly flakes = snowField();
+@@ -160 +175 @@ export class Scene {
 -    this.root.add(this.tree, this.star);
 +    this.root.add(this.tree, this.star, ...this.photos.map(photo => photo.mesh));
-@@ -217,0 +236,17 @@ export class Scene {
+@@ -197 +212 @@ export class Scene {
+-    this.world.add(mountain.mesh, this.flakes);
++    this.world.add(mountain.mesh);
+@@ -217,0 +233,17 @@ export class Scene {
 +  private resizeBackdrop() {
 +    const width = this.host.clientWidth || innerWidth;
 +    const height = this.host.clientHeight || innerHeight;
@@ -119,25 +175,70 @@ index e209f6e..b41d079 100644
 +    this.world.background = image ? this.cabinTexture : this.sky.texture;
 +    this.stars.visible = this.terrain.mesh.visible = !image;
 +  }
-@@ -267 +302,2 @@ export class Scene {
+@@ -247 +279 @@ export class Scene {
+-    this.camera.setViewOffset(w, h, w * (0.5 - this.motion.centerFraction(w, h)), h * (mobile ? -0.045 : 0), w, h);
++    this.camera.setViewOffset(w, h, 0, h * (mobile ? -0.045 : 0), w, h);
+@@ -261 +293 @@ export class Scene {
+-    for (const p of [this.tree, this.stars, this.flakes, this.ribbons, this.lights]) {
++    for (const p of [this.tree, this.stars, this.ribbons, this.lights]) {
+@@ -267 +299,2 @@ export class Scene {
 -    this.sky.resize(w, h, mobile);
 +    this.resizeBackdrop();
 +    if (this.world.background === this.sky.texture) this.sky.resize(w, h, mobile);
-@@ -362 +398 @@ export class Scene {
+@@ -269 +301,0 @@ export class Scene {
+-    this.flakes.geometry.setDrawRange(0, detail.snow);
+@@ -329,6 +360,0 @@ export class Scene {
+-    const view = this.camera.view!;
+-    const left = view.fullWidth * (0.5 - this.motion.centerFraction(view.fullWidth, view.fullHeight));
+-    if (left !== view.offsetX) {
+-      view.offsetX = left;
+-      this.camera.updateProjectionMatrix();
+-    }
+@@ -362,5 +388 @@ export class Scene {
 -    this.sky.update(this.renderer, this.time);
+-    this.flakes.material.uniforms.time.value = this.time;
+-    const snowAlpha = this.snowFade.step(+this.snow, reduced ? 35 : 13, dt);
+-    this.flakes.visible = snowAlpha > 0.002;
+-    this.flakes.material.uniforms.alpha.value = snowAlpha;
 +    if (this.world.background === this.sky.texture) this.sky.update(this.renderer, this.time);
-@@ -381,0 +418,6 @@ export class Scene {
+@@ -381,0 +404,6 @@ export class Scene {
 +    for (const photo of this.photos) {
 +      photo.mesh.visible = photo.loaded() && entrance > .9 && this.blend < .65;
 +      photo.mesh.material.opacity = Math.min(1, (entrance - .9) * 10) * (1 - this.blend / .65);
 +      photo.mesh.quaternion.copy(this.root.quaternion).invert();
 +      photo.mesh.rotateZ(photo.tilt);
 +    }
-@@ -397,0 +440 @@ export class Scene {
+@@ -397,0 +426 @@ export class Scene {
 +    for (const photo of this.photos) photo.texture.dispose();
-@@ -399,0 +443,2 @@ export class Scene {
+@@ -399,0 +429,2 @@ export class Scene {
 +    this.cabin.dispose();
 +    this.cabinTexture.dispose();
+diff --git a/Aurora-Noel/src/scene/motion.ts b/Aurora-Noel/src/scene/motion.ts
+index 64e5116..47383f9 100644
+--- a/Aurora-Noel/src/scene/motion.ts
++++ b/Aurora-Noel/src/scene/motion.ts
+@@ -40,12 +39,0 @@ export class SceneMotion {
+-  uiHidden = false;
+-  private composition = new DampedValue(1);
+-  private lastCenter = -1;
+-  onCenter?: (x: number) => void;
+-  centerFraction(w: number, h: number) {
+-    const x = h > w ? (w <= 1050 ? 0.5 : 0.645) : 0.5 + 0.145 * this.composition.value;
+-    if (x !== this.lastCenter && this.onCenter) {
+-      this.lastCenter = x;
+-      this.onCenter(x);
+-    }
+-    return x;
+-  }
+@@ -115,8 +102,0 @@ export class SceneMotion {
+-    const inset = this.uiHidden ? 0 : 1;
+-    if (this.composition.value !== inset) {
+-      const offset = this.composition.step(inset, 9, dt);
+-      if (reduced || Math.abs(inset - offset) < 0.0001) {
+-        this.composition.value = inset;
+-        this.composition.velocity = 0;
+-      }
+-    }
 diff --git a/Aurora-Noel/src/scene/siteBackdrop.ts b/Aurora-Noel/src/scene/siteBackdrop.ts
 new file mode 100644
 index 0000000..2b5ae31
@@ -287,10 +388,10 @@ index 3f433d9..708547f 100644
 -    if (localStorage.getItem(preference) === '1') state = 'off';
 +    if (localStorage.getItem(preference) === '0') state = 'waiting';
 diff --git a/Aurora-Noel/src/ui/style.css b/Aurora-Noel/src/ui/style.css
-index 528dab9..e74427a 100644
+index 528dab9..3f63ee2 100644
 --- a/Aurora-Noel/src/ui/style.css
 +++ b/Aurora-Noel/src/ui/style.css
-@@ -39,0 +40,78 @@ body {
+@@ -39,0 +40,81 @@ body {
 +.cabin-fire {
 +  position: absolute;
 +  pointer-events: none;
@@ -331,6 +432,9 @@ index 528dab9..e74427a 100644
 +  position: absolute;
 +  pointer-events: none;
 +}
++#stage[data-window-snow='off'] .cabin-snow {
++  display: none;
++}
 +.cabin-snow-mask {
 +  position: absolute;
 +  width: 0;
@@ -369,7 +473,62 @@ index 528dab9..e74427a 100644
 +  .cabin-snowfall::before,
 +  .cabin-snowfall::after { animation: none; }
 +}
-@@ -939,0 +1018,3 @@ html:not(:lang(en)) .gesture-title { letter-spacing: normal; }
+@@ -827,2 +908 @@ dialog[data-fallback][open] {
+-#ui { --parcel-x: 64.5%; }
+-#gift-open, #wish-slip { position:absolute; left:var(--parcel-x); z-index:4; pointer-events:auto; }
++#gift-open, #wish-slip { position:absolute; left:50%; z-index:4; pointer-events:auto; }
+@@ -852 +931,0 @@ dialog[data-fallback][open] {
+-@media (max-width:1050px) and (orientation:portrait) { #ui {--parcel-x:50%;} }
+@@ -939,0 +1019,17 @@ html:not(:lang(en)) .gesture-title { letter-spacing: normal; }
 +
 +/* The host site supplies the page chrome. */
 +.hero h1, .hero .wish, .hero .clock { display: none; }
++
++@media (min-width: 721px) and (orientation: landscape) and (pointer: fine) {
++  .hero {
++    top: auto;
++    left: auto;
++    right: calc(var(--edge) + 46px);
++    bottom: clamp(54px, 13vh, 95px);
++    transform: none;
++  }
++  .hero .privacy {
++    color: var(--ivory);
++    text-shadow: 0 1px 4px #1d100a;
++  }
++}
+diff --git a/Aurora-Noel/tests/browser.mjs b/Aurora-Noel/tests/browser.mjs
+index 2d7c5e7..6b0c3cc 100644
+--- a/Aurora-Noel/tests/browser.mjs
++++ b/Aurora-Noel/tests/browser.mjs
+@@ -90 +90 @@ try {
+-    0.645 * 1000 + (2.14 * (660 / (2 * Math.tan((38 * Math.PI) / 360)))) / (10.9 - 1.14),
++    0.5 * 1000 + (2.14 * (660 / (2 * Math.tan((38 * Math.PI) / 360)))) / (10.9 - 1.14),
+@@ -270 +270 @@ try {
+-    return [innerWidth * .645 - .53 * height * .38, innerHeight * .84 - .39 * height];
++    return [innerWidth / 2 - .53 * height * .38, innerHeight * .84 - .39 * height];
+diff --git a/Aurora-Noel/tests/motion.test.mjs b/Aurora-Noel/tests/motion.test.mjs
+index 85c89b5..0668ea7 100644
+--- a/Aurora-Noel/tests/motion.test.mjs
++++ b/Aurora-Noel/tests/motion.test.mjs
+@@ -168,20 +167,0 @@ test('a held open palm keeps a scattered sky drifting with the idle orbit', () =
+-test('hiding the interface eases the landscape composition and keeps portrait framing fixed', () => {
+-  const motion = new SceneMotion();
+-  const view = { yaw: 0, pitch: 0, zoom: 1, scatter: false, auto: false, tracking: false, focused: false };
+-  assert.equal(motion.centerFraction(1143, 807), 0.645);
+-  motion.uiHidden = true;
+-  const positions = [];
+-  for (let i = 0; i < 100; ++i) {
+-    motion.advance(view, 1 / 60, i * 1000 / 60, false);
+-    positions.push(motion.centerFraction(1143, 807));
+-    assert.equal(motion.centerFraction(807, 1143), 0.5);
+-  }
+-  assert.ok(positions[0] > 0.64 && positions[0] < 0.645);
+-  assert.ok(positions[20] > 0.5 && positions[20] < 0.58);
+-  assert.equal(positions.at(-1), 0.5);
+-  assert.ok(positions.every((n,i) => !i || n <= positions[i-1]));
+-  motion.uiHidden = false;
+-  motion.advance(view, 1 / 60, 2000, true);
+-  assert.equal(motion.centerFraction(1143, 807), 0.645);
+-});
+-
