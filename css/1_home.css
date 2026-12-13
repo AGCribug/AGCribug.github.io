@@ -44,6 +44,28 @@
     background: #040e20;
 }
 
+html.home-christmas-expanded,
+html.home-christmas-expanded body {
+    overflow: hidden;
+}
+
+.home-christmas-expanded .main-content {
+    z-index: 10000;
+}
+
+.home-christmas-scene.is-expanded iframe {
+    position: fixed;
+    z-index: 1;
+    inset: 0;
+    height: 100vh;
+    height: 100dvh;
+    border-radius: 0;
+}
+
+.home-christmas-scene.is-expanded {
+    min-height: clamp(470px, 72vh, 640px);
+}
+
 .home-christmas-credit {
     margin: 6px 0 0;
     color: #555;

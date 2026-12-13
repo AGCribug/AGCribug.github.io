@@ -2,21 +2,27 @@ import { createHomeChristmasTree } from "./home-christmas.js";
 
 // 1_Home 初始化入口
 window.initHomePage = function (pageId) {
-    const gallery = document.querySelector(".photo-gallery");
-    const setGalleryPaused = initPhotoGallery(gallery);
-    if (gallery && setGalleryPaused) {
+    const template = document.querySelector(".home-gallery-template");
+    if (template) {
+        let gallery;
+        let setGalleryPaused;
         let tree;
         const updateGallery = () => {
-            const inChristmasSeason = Boolean(document.body.dataset.holiday);
-            gallery.hidden = inChristmasSeason;
-            setGalleryPaused(inChristmasSeason);
-
-            if (inChristmasSeason && !tree) {
-                tree = createHomeChristmasTree(document.documentElement.lang);
-                gallery.after(tree);
-            } else if (!inChristmasSeason && tree) {
-                tree.remove();
+            if (document.body.dataset.holiday) {
+                setGalleryPaused?.(true);
+                gallery?.remove();
+                gallery = setGalleryPaused = undefined;
+                if (!tree) {
+                    tree = createHomeChristmasTree(document.documentElement.lang);
+                    template.after(tree.element);
+                }
+            } else if (!gallery) {
+                tree?.dispose();
                 tree = undefined;
+                gallery = document.importNode(template.content.firstElementChild, true);
+                template.after(gallery);
+                setGalleryPaused = initPhotoGallery(gallery);
+                setGalleryPaused?.(false);
             }
         };
 
@@ -24,8 +30,8 @@ window.initHomePage = function (pageId) {
         document.addEventListener("siteholidaychange", updateGallery);
         window.disposeHomePage = () => {
             document.removeEventListener("siteholidaychange", updateGallery);
-            setGalleryPaused(true);
-            tree?.remove();
+            setGalleryPaused?.(true);
+            tree?.dispose();
             window.disposeHomePage = undefined;
         };
     }

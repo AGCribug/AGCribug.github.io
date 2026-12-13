@@ -18,5 +18,25 @@ export function createHomeChristmasTree(lang) {
     attribution.textContent = "Aurora Noël · 65kun";
     credit.append(attribution);
     scene.append(frame, credit);
-    return scene;
+    function setExpanded(expanded) {
+        scene.classList.toggle("is-expanded", expanded);
+        document.documentElement.classList.toggle("home-christmas-expanded", expanded);
+    }
+
+    function onMessage(event) {
+        if (event.origin === location.origin && event.source === frame.contentWindow &&
+            event.data?.type === "aurora-noel:expand" && typeof event.data.expanded === "boolean") {
+            setExpanded(event.data.expanded);
+        }
+    }
+
+    window.addEventListener("message", onMessage);
+    return {
+        element: scene,
+        dispose() {
+            window.removeEventListener("message", onMessage);
+            setExpanded(false);
+            scene.remove();
+        }
+    };
 }

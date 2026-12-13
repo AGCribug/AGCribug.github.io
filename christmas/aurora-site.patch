@@ -16,7 +16,7 @@ index 1244dd7..a2b7b12 100644
 -  const preferences = [saved, ...(navigator.languages || []), navigator.language || ''];
 +  const preferences = [new URLSearchParams(location.search).get("lang") || "", saved, ...(navigator.languages || []), navigator.language || ''];
 diff --git a/Aurora-Noel/src/main.ts b/Aurora-Noel/src/main.ts
-index 2c6edf4..75cc207 100644
+index 2c6edf4..f33f54c 100644
 --- a/Aurora-Noel/src/main.ts
 +++ b/Aurora-Noel/src/main.ts
 @@ -35,4 +34,0 @@ const ui = $('#ui');
@@ -28,7 +28,82 @@ index 2c6edf4..75cc207 100644
 +  host.dataset.windowSnow = scene.snow ? 'on' : 'off';
 @@ -179 +175,0 @@ function hide() {
 -  scene.motion.uiHidden = clean;
-@@ -286 +281,0 @@ async function present(view: View) {
+@@ -187,0 +184,21 @@ let simulatedFull = false;
++const fullRoot = document.documentElement as HTMLElement & { webkitRequestFullscreen?: () => void };
++const fullDocument = document as Document & {
++  webkitFullscreenElement?: Element;
++  webkitFullscreenEnabled?: boolean;
++  webkitExitFullscreen?: () => void;
++};
++function nativeFullscreen() {
++  return Boolean(fullDocument.fullscreenElement || fullDocument.webkitFullscreenElement);
++}
++const onFullscreen = () => $('#full').setAttribute('aria-pressed', String(simulatedFull || nativeFullscreen()));
++
++function setSimulatedFullscreen(expanded: boolean) {
++  simulatedFull = expanded;
++  document.body.classList.toggle('immersive', expanded);
++  if (window.parent !== window) {
++    window.parent.postMessage({ type: 'aurora-noel:expand', expanded }, location.origin);
++  }
++  onFullscreen();
++  message(expanded ? '已进入沉浸视图' : '已退出沉浸视图');
++}
++
+@@ -189,5 +206,13 @@ async function fullscreen() {
+-  const root = document.documentElement as HTMLElement & { webkitRequestFullscreen?: () => void };
+-  const doc = document as Document & {
+-    webkitFullscreenElement?: Element;
+-    webkitExitFullscreen?: () => void;
+-  };
++  if (simulatedFull) {
++    setSimulatedFullscreen(false);
++    return;
++  }
++  if (nativeFullscreen()) {
++    try {
++      if (fullDocument.exitFullscreen) await fullDocument.exitFullscreen();
++      else fullDocument.webkitExitFullscreen?.();
++    } catch {
++      message('当前浏览器限制了全屏显示');
++    }
++    return;
++  }
+@@ -195,10 +220,7 @@ async function fullscreen() {
+-    if (doc.fullscreenElement || doc.webkitFullscreenElement) {
+-      if (doc.exitFullscreen) await doc.exitFullscreen();
+-      else doc.webkitExitFullscreen?.();
+-    } else if (root.requestFullscreen) await root.requestFullscreen();
+-    else if (root.webkitRequestFullscreen) root.webkitRequestFullscreen();
+-    else {
+-      simulatedFull = !simulatedFull;
+-      document.body.classList.toggle('immersive', simulatedFull);
+-      $('#full').setAttribute('aria-pressed', String(simulatedFull));
+-      message(simulatedFull ? '已进入沉浸视图' : '已退出沉浸视图');
++    if (fullDocument.fullscreenEnabled && fullRoot.requestFullscreen) {
++      await fullRoot.requestFullscreen();
++      return;
++    }
++    if (fullDocument.webkitFullscreenEnabled && fullRoot.webkitRequestFullscreen) {
++      fullRoot.webkitRequestFullscreen();
++      return;
+@@ -207 +229 @@ async function fullscreen() {
+-    message('当前浏览器限制了全屏显示');
++    // Embeds can be denied native fullscreen even when the API is present.
+@@ -208,0 +231 @@ async function fullscreen() {
++  setSimulatedFullscreen(true);
+@@ -210,10 +232,0 @@ async function fullscreen() {
+-const onFullscreen = () =>
+-  $('#full').setAttribute(
+-    'aria-pressed',
+-    String(
+-      !!(
+-        document.fullscreenElement ||
+-        (document as Document & { webkitFullscreenElement?: Element }).webkitFullscreenElement
+-      ),
+-    ),
+-  );
+@@ -286 +298,0 @@ async function present(view: View) {
 -  alignOverlay();
 diff --git a/Aurora-Noel/src/scene/Fallback.ts b/Aurora-Noel/src/scene/Fallback.ts
 index 87d0e90..93f2713 100644
