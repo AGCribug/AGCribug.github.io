@@ -463,10 +463,10 @@ index 3f433d9..708547f 100644
 -    if (localStorage.getItem(preference) === '1') state = 'off';
 +    if (localStorage.getItem(preference) === '0') state = 'waiting';
 diff --git a/Aurora-Noel/src/ui/style.css b/Aurora-Noel/src/ui/style.css
-index 528dab9..3f63ee2 100644
+index 528dab9..002c8e3 100644
 --- a/Aurora-Noel/src/ui/style.css
 +++ b/Aurora-Noel/src/ui/style.css
-@@ -39,0 +40,81 @@ body {
+@@ -39,0 +40,80 @@ body {
 +.cabin-fire {
 +  position: absolute;
 +  pointer-events: none;
@@ -482,26 +482,25 @@ index 528dab9..3f63ee2 100644
 +  -webkit-mask-image: radial-gradient(ellipse at 48% 62%, black 14%, transparent 66%);
 +  mask-image: radial-gradient(ellipse at 48% 62%, black 14%, transparent 66%);
 +  transform-origin: 46% 84%;
-+  animation: cabin-flame 2.7s ease-in-out infinite;
++  animation: cabin-flame 3.5s ease-in-out infinite;
 +}
 +.cabin-fire::after {
 +  inset: -14% -18%;
 +  background: radial-gradient(ellipse at 48% 62%, #f9892a52, transparent 65%);
 +  mix-blend-mode: screen;
-+  animation: cabin-embers 3.8s ease-in-out infinite;
++  animation: cabin-embers 4.8s ease-in-out infinite;
 +}
 +@keyframes cabin-flame {
-+  0%, 100% { transform: skewX(-2deg); opacity: .45; filter: brightness(1.1); }
-+  21% { transform: skewX(6deg) scaleY(1.06); opacity: .82; filter: brightness(1.32); }
-+  46% { transform: skewX(-5deg) scaleY(.98); opacity: .57; filter: brightness(1.15); }
-+  70% { transform: skewX(4deg) scaleY(1.08); opacity: .77; filter: brightness(1.28); }
-+  89% { transform: skewX(-4deg); opacity: .48; filter: brightness(1.12); }
++  0%, 100% { transform: skewX(-.5deg) scaleY(1); opacity: .43; filter: brightness(1.04); }
++  24% { transform: skewX(1.3deg) scaleY(1.02); opacity: .51; filter: brightness(1.10); }
++  49% { transform: skewX(-1deg) scaleY(1); opacity: .45; filter: brightness(1.06); }
++  74% { transform: skewX(.8deg) scaleY(1.015); opacity: .48; filter: brightness(1.08); }
 +}
 +@keyframes cabin-embers {
-+  0%, 100% { opacity: .3; }
-+  35% { opacity: .7; }
-+  63% { opacity: .42; }
-+  79% { opacity: .58; }
++  0%, 100% { opacity: .28; }
++  35% { opacity: .38; }
++  63% { opacity: .31; }
++  79% { opacity: .35; }
 +}
 +.cabin-snow {
 +  position: absolute;
@@ -548,13 +547,13 @@ index 528dab9..3f63ee2 100644
 +  .cabin-snowfall::before,
 +  .cabin-snowfall::after { animation: none; }
 +}
-@@ -827,2 +908 @@ dialog[data-fallback][open] {
+@@ -827,2 +907 @@ dialog[data-fallback][open] {
 -#ui { --parcel-x: 64.5%; }
 -#gift-open, #wish-slip { position:absolute; left:var(--parcel-x); z-index:4; pointer-events:auto; }
 +#gift-open, #wish-slip { position:absolute; left:50%; z-index:4; pointer-events:auto; }
-@@ -852 +931,0 @@ dialog[data-fallback][open] {
+@@ -852 +930,0 @@ dialog[data-fallback][open] {
 -@media (max-width:1050px) and (orientation:portrait) { #ui {--parcel-x:50%;} }
-@@ -939,0 +1019,17 @@ html:not(:lang(en)) .gesture-title { letter-spacing: normal; }
+@@ -939,0 +1018,17 @@ html:not(:lang(en)) .gesture-title { letter-spacing: normal; }
 +
 +/* The host site supplies the page chrome. */
 +.hero h1, .hero .wish, .hero .clock { display: none; }
