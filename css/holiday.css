@@ -284,42 +284,17 @@ body[data-holiday]:has(.main-content .photo-gallery) {
 }
 
 .holiday-scene {
-    position: relative;
+    box-sizing: border-box;
+    width: min(100%, 570px);
+    padding: 0 clamp(12px, 4vw, 24px) 8px;
+    margin-inline: auto;
+    pointer-events: none;
 }
 
-.holiday-scene img,
-.holiday-fireplace,
-.holiday-mobile-scene {
-    display: none;
-}
-
-.holiday-fireplace img,
-.holiday-mobile-scene img {
+.holiday-scene img {
     display: block;
     width: 100%;
     height: auto;
-}
-
-.holiday-fireplace::after,
-.holiday-mobile-scene::after {
-    content: "";
-    position: absolute;
-    inset: var(--fire-inset);
-    pointer-events: none;
-    background:
-        radial-gradient(ellipse at 58% 72%, #ffe49eb3, transparent 66%),
-        radial-gradient(ellipse at 42% 66%, #ff91276e, transparent 72%);
-    mix-blend-mode: screen;
-    transform-origin: center bottom;
-    opacity: .45;
-    animation: var(--holiday-light-animation, holiday-fire-flicker) 2.7s ease-in-out infinite;
-}
-
-@keyframes holiday-fire-flicker {
-    0%, 100% { opacity: .42; transform: skewX(-6deg) scaleY(.86); }
-    32% { opacity: .85; transform: skewX(5deg) scaleY(1.1); }
-    61% { opacity: .57; transform: skewX(-3deg) scaleY(.94); }
-    82% { opacity: .77; transform: skewX(3deg) scaleY(1.05); }
 }
 
 @media (min-width: 1200px) {
@@ -327,11 +302,52 @@ body[data-holiday]:has(.main-content .photo-gallery) {
         position: relative;
     }
 
-    .holiday-header-decoration,
-    .holiday-scene {
+    .holiday-header-decoration {
         /* 主内容宽度上限为 1000px，只使用左右留白。 */
         --side-inset: 24px;
         --art-width: calc((100% - 1000px) / 2 - var(--side-inset) - 12px);
+    }
+
+    .holiday-scene {
+        --sleigh-edge: 44px;
+        --sleigh-width: calc((100% - 1000px) / 2 - var(--sleigh-edge) - 12px);
+        position: relative;
+        width: 100%;
+        padding: 0;
+    }
+
+    .holiday-scene img {
+        display: none;
+    }
+
+    /* Show the two ends of the same illustration in the desktop gutters. */
+    .holiday-scene::before,
+    .holiday-scene::after {
+        content: "";
+        position: absolute;
+        bottom: 8px;
+        background-image: url("../images/christmas/christmas-santa-sleigh.webp");
+        background-repeat: no-repeat;
+    }
+
+    .holiday-scene::before {
+        left: var(--sleigh-edge);
+        width: min(220px, var(--sleigh-width));
+        aspect-ratio: 495 / 367;
+        background-position: left bottom;
+        background-size: 222.222% auto;
+        -webkit-mask-image: linear-gradient(to right, #000 94%, transparent);
+        mask-image: linear-gradient(to right, #000 94%, transparent);
+    }
+
+    .holiday-scene::after {
+        right: var(--sleigh-edge);
+        width: min(235px, var(--sleigh-width));
+        aspect-ratio: 572 / 367;
+        background-position: right bottom;
+        background-size: 192.308% auto;
+        -webkit-mask-image: linear-gradient(to right, transparent, #000 3%);
+        mask-image: linear-gradient(to right, transparent, #000 3%);
     }
 
     .holiday-wreath,
@@ -460,26 +476,6 @@ body[data-holiday]:has(.main-content .photo-gallery) {
         transform: scaleX(-1);
         animation-delay: -1.35s;
     }
-
-    .holiday-scene .holiday-fireplace,
-    .holiday-scene .holiday-tree {
-        position: absolute;
-        bottom: 8px;
-        display: block;
-        height: auto;
-        pointer-events: none;
-    }
-
-    .holiday-fireplace {
-        --fire-inset: 45% 29% 10% 29%;
-        left: var(--side-inset);
-        width: min(190px, var(--art-width));
-    }
-
-    .holiday-tree {
-        right: var(--side-inset);
-        width: min(145px, var(--art-width));
-    }
 }
 
 @media (max-width: 768px) {
@@ -535,18 +531,7 @@ body[data-holiday]:has(.main-content .photo-gallery) {
     }
 
     .holiday-scene {
-        box-sizing: border-box;
         width: min(100%, 440px);
-        margin-inline: auto;
-        padding: 0 clamp(10px, 4vw, 18px) 6px;
-    }
-
-    .holiday-scene .holiday-mobile-scene {
-        --fire-inset: 59% 66% 13% 13%;
-        position: relative;
-        display: block;
-        width: 100%;
-        height: auto;
     }
 }
 
